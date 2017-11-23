@@ -133,37 +133,37 @@ Single end reads:
 Command and options:
 
 
-`(seqCapture) $ seqCapture cleanse`
+````(seqCapture) $ seqCapture cleanse````
 
-`Usage: seqCapture cleanse  [options]`
+````Usage: seqCapture cleanse  [options]````
 
-`Options:`
+````Options:````
 
-`-f     DIR      Path to the folder of raw fastq files`
-`-o     DIR      Path to the results folder`
-`-c     FILE     Contaminant file`
-`-m     FLOAT    percent similarity to contaminant file to`
-                `consider a read to be a contaminant`
-                `[0.90]`
-`-k     INT      Number of threads needed for bowtie2 alignment `
-                `(remove contamination), skewer(trimming adapters),`
-                `trimmomatic (trimming adapters and low qual), read `
-                `error correction (for de novo assemblies) [4]`
-`-q     INT      Quality trimming threhold [20]`
-`-d     CHAR     The particular library that you like to process,`
-                `if "all" is specified, all libraries in the folder`
-                `(-f) will be processed sequenctially [all]`
-`-h     INT      Trimmomatic trimming length cutoff [36]`
-`-z              If z is supplied, use fastQC to evaluate`
-                `cleaned sequence reads [null]`
+````-f     DIR      Path to the folder of raw fastq files````
+````-o     DIR      Path to the results folder````
+````-c     FILE     Contaminant file````
+````-m     FLOAT    percent similarity to contaminant file to````
+                ````consider a read to be a contaminant````
+                ````[0.90]````
+````-k     INT      Number of threads needed for bowtie2 alignment ````
+                ````(remove contamination), skewer(trimming adapters),````
+                ````trimmomatic (trimming adapters and low qual), read ````
+                ````error correction (for de novo assemblies) [4]````
+````-q     INT      Quality trimming threhold [20]````
+````-d     CHAR     The particular library that you like to process,````
+                ````if "all" is specified, all libraries in the folder````
+                ````(-f) will be processed sequenctially [all]````
+````-h     INT      Trimmomatic trimming length cutoff [36]````
+````-z              If z is supplied, use fastQC to evaluate````
+                ````cleaned sequence reads [null]````
 
-`####  Error correction is only recommended for de novo assemblies  ####`
-`####  DO NOT run error correction for alignment based analyses ####`
+````####  Error correction is only recommended for de novo assemblies  ####````
+````####  DO NOT run error correction for alignment based analyses ####````
 
-`-N     INT      error correction`
-                `0 = no error correction -- default`
-                `1 = using bfc (when number of reads is < 30 million)`
-                `2 = using Rcorrector (when number of reads is >= 30 million)`
-                `[0]`
-`-G     INT      if N=1 approx genome size (k/m/g allowed)`
-                `for transcriptomic data set this to 50m [50m] `
+````-N     INT      error correction````
+                ````0 = no error correction -- default````
+                ````1 = using bfc (when number of reads is < 30 million)````
+                ````2 = using Rcorrector (when number of reads is >= 30 million)````
+                ````[0]````
+````-G     INT      if N=1 approx genome size (k/m/g allowed)````
+                ````for transcriptomic data set this to 50m [50m] ````
