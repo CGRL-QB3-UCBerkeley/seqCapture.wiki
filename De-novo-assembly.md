@@ -7,11 +7,11 @@ Command and options:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    (seqCapture) $ seqCapture assemble
+(seqCapture) $ seqCapture assemble
 
-    Usage: seqCapture assemble  [options]
+Usage: seqCapture assemble  [options]
 
-    Options: 
+Options: 
 
 -reads    DIR             Directory with all sequence reads
 -lib      CHAR ...        Particular libraries to process? 
