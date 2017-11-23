@@ -29,3 +29,20 @@ Step 5: Prefiltering
 
 Step 6: Raw variant filtering through Snpcleaner
 
+Optional:
+
+Step 7: Variant calling and allele frequency estimate through ANGSD
+***
+***
+## ## Population genetic datasets (with pre-existing reference)
+Step 1: Raw reads clean
+
+Step 2: Aligning reads again pre-existing reference
+
+Step 3: Prefiltering
+
+Step 4: Raw variant filtering through Snpcleaner
+
+Optional:
+
+Step 5: Variant calling and allele frequency estimate through ANGSD
