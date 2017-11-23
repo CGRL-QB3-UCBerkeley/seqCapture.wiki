@@ -76,7 +76,7 @@ Store fastq reads (e.g. Sample1_L001_R1_001.fastq.gz, Sample1_L001_R2_001.fastq.
 
 **Usage examples:**
 
-Removing PCR/Optical duplicates (-R 1); using 10 threads (-k 10); merging overlapping paired end reads (-M 0); trimmomatic trimming length cutoff of 50bp (-h 50); assuming Truseq adapters (without using -n); base quality trimming threshold of Phred Q20 (-q 20); evaluating and summarizing quality of cleaned reads using FASTQC (-z): 
+Removing PCR/Optical duplicates (`-R 1`); using 10 threads (`-k 10`); merging overlapping paired end reads (`-M 0`); trimmomatic trimming length cutoff of 50bp (`-h 50`); assuming Truseq adapters (without using `-n`); base quality trimming threshold of Phred Q20 (`-q 20`); evaluating and summarizing quality of cleaned reads using FASTQC (`-z`): 
 
     (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -R 1 -q 20 -M 0 -k 10 -h 50 -z
 
