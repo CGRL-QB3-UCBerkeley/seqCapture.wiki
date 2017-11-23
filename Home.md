@@ -36,10 +36,16 @@
    
 **Use seqCapture**
 1. Activate the conda environment
+
          $ source activate seqCapture
+
 note: To deactivate an environment, run source deactivate.
 
-2. Print out seqCapture commands         
+2. Print out all seqCapture commands         
     
-         $ seqCapture
+         (seqCapture) $ seqCapture
+
+          
+        
+
 
