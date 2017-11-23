@@ -1,9 +1,9 @@
-# The first step of the workflow is to clean up raw data, which includes trimming for quality, removing adapters, merging overlapping reads, removing duplicates and reads sourced from contamination.
+**This step of the workflow is to clean up raw data, which includes trimming for quality, removing adapters, merging overlapping reads, removing duplicates and reads sourced from contamination.**
  
 ***
-# Paired end reads:
+**Paired end reads:**
 
-# Command and options:
+**Command and options**:
 
     (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe
     Usage: seqCap cleanpe  [options]
