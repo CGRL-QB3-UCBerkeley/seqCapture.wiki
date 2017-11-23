@@ -133,7 +133,7 @@ Single end reads:
 
 Command and options:
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+````````````````````````````````````````````````````````
 (seqCapture) $ seqCapture cleanse
 
 Usage: seqCapture cleanse  [options]
@@ -170,7 +170,7 @@ Options:
                 for transcriptomic data set this to 50m [50m] 
 
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```````````````````````````````````````````````````````
 
 
 **Prepare input for the run:**
