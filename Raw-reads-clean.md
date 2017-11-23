@@ -71,7 +71,7 @@ Options:
 Note: 1) do not do error correction (-N) for museum DNA samples!
 
 ``````````````````````````````````````````````````````
-
+***
 
 **Prepare input for the run:**
 
