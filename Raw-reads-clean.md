@@ -116,10 +116,10 @@ This module creates a diretory named "pre-clean" inside "raw_reads_dir". In "pre
 
 The resulting cleaned reads are stored in "resultdir", four files are generated per sample. For example for Sample1:
 
-    Sample1_1_final.fastq (cleaned forward reads that can not be merged)
-    Sample1_2_final.fastq (cleaned reverse reads that can not be merged)
-    Sample1_u_final.fastq (merged overlapping cleaned PE reads)
-    Sample.contam.out (header of reads likely sourced from contaminations)
+    Sample1_1_final.fq (cleaned forward reads that can not be merged)
+    Sample1_2_final.fq (cleaned reverse reads that can not be merged)
+    Sample1_u_final.fq (merged overlapping cleaned PE reads)
+    Sample1.contam.out (reads likely sourced from contaminations and depleted from the above files)
 
 If FASTQC is called then an additional diretory "evaluation" can be seen in "resultdir". FASTQC report for each fastq file is stored in this diretory
 
@@ -187,9 +187,8 @@ This module creates a diretory named "pre-clean" inside "raw_reads_dir". Origina
 
 The resulting cleaned reads for each sample are stored in "resultdir", two files are generated per sample. For example for Sample1:
 
-Sample1_1_final.fastq (cleaned forward reads )
-
-Sample.contam.out (Reads likely sourced from contaminations and are depleted from Sample1_1_final.fastq)
+    Sample1_1_final.fq (cleaned forward reads)
+    Sample1.contam.out (reads likely sourced from contaminations and depleted from Sample1_1_final.fq)
 
 If FASTQC is called then an additional diretory "evaluation" can be seen in "resultdir". FASTQC report for each fastq file is stored in this diretory
 
