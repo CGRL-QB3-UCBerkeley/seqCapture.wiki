@@ -2,11 +2,11 @@
 ***
 
 ## Command and options:
+
     (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe
     Usage: seqCap cleanpe  [options]
+    
     Options:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
 -f     DIR      Path to the folder of raw fastq files
 -o     DIR      Path to the results folder 
 -c     FILE     Contaminant file
