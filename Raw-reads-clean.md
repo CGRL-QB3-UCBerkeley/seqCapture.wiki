@@ -77,7 +77,7 @@ Note: 1) do not do error correction (-N) for museum DNA samples!
 Store fastq reads (e.g. Sample1_L001_R1_001.fastq.gz, Sample1_L001_R2_001.fastq.gz, Sample2_L001_R1_001.fastq.gz, Sample2_L001_R2_001.fastq.gz...) for each and all samples in the same folder "raw_reads_dir". Store sequences of possible source contaminations in a multi-fasta format in "contaminant.fasta". 
 
 Raw reads naming convention:
-- In order for the module to recognize the fastq files, it must be named as LibraryName_L00x_R[1|2]_00x.fastq.gz, where x can be any numbers.
+- In order for the module to recognize the input fastq files, they must be named as LibraryName_L00x_R[1|2]_00x.fastq.gz, where x can be any numbers.
 
 Special cases of input libraries: 
 
