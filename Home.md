@@ -26,15 +26,14 @@
     4.2 for linux users
 
          $ ./install_linux64.sh
-
-
-**Uninstall (which is sad):**
+***
+## **Uninstall:**
 
          $ cd seqCapture/
 
          $ ./uninstall.sh
-   
-**Use seqCapture:**
+***   
+## **Use seqCapture:**
 1. Activate the conda environment
 
          $ source activate seqCapture
