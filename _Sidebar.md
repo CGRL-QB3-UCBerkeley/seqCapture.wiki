@@ -1,5 +1,5 @@
 ## Phylogenetic datasets 
-*Step 1: Raw reads clean*
+Step 1: Raw reads clean
 
 Step 2: De novo assembly
 
