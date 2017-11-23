@@ -1,4 +1,5 @@
-**Introduction**
+**Introduction:**
+
 This is the fist step of the workflow and is to clean up raw data (fastq.gz), which includes trimming for quality, removing adapters, merging overlapping reads, removing duplicates and reads sourced from contamination. This module not only works for sequence capture data, but also works for WGS and RNAseq data (an example given below)
  
 ***
