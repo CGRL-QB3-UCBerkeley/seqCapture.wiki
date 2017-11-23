@@ -27,7 +27,7 @@
 
          $ ./install_linux64.sh
 
-## **Uninstall:**
+## **Uninstall (which is sad):**
 
          $ cd seqCapture/
 
