@@ -132,13 +132,13 @@ Single end reads:
 
 Command and options:
 
+```````````````````````````````````````
+(seqCapture) $ seqCapture cleanse
 
-    (seqCapture) $ seqCapture cleanse
+Usage: seqCapture cleanse  [options]
 
-    Usage: seqCapture cleanse  [options]
+Options:
 
-    Options:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 -f     DIR      Path to the folder of raw fastq files
 -o     DIR      Path to the results folder
 -c     FILE     Contaminant file
@@ -167,7 +167,7 @@ Command and options:
                 [0]
 -G     INT      if N=1 approx genome size (k/m/g allowed)
                 for transcriptomic data set this to 50m [50m] 
-
+```````````````````````````````````
 
 
 **Prepare input for the run:**
