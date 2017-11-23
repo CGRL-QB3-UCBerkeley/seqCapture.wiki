@@ -1,1 +1,1 @@
-[Phylogenetic datasets](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/raw-read-clean)
+Phylogenetic datasets
