@@ -1,7 +1,7 @@
 # seqCapture
 ## Bioinformatic workflow for analyzing sequence capture NGS dataset
 
-Install:
+**Install**:
 
 To obtain the lastest version of seqCapture:
 
@@ -9,18 +9,20 @@ To obtain the lastest version of seqCapture:
 
 Download your own GATK from https://software.broadinstitute.org/gatk/download/. You will need to be registered and logged into the GATK forum to access the download. Place your GenomeAnalysisTK.jar to the diretory "seqCapture/dependencies/morePackages":
 
- $ cp /path/to/GenomeAnalysisTK.jar  seqCapture/dependencies/morePackages
+     $ cp /path/to/GenomeAnalysisTK.jar  seqCapture/dependencies/morePackages
+
 Install seqCapture:
 
- $ cd seqCapture/
+    $ cd seqCapture/
 for MacOS users:
 
- $ ./install_osx64.sh
+    $ ./install_osx64.sh
 for linux users
 
- $ ./install_linux64.sh
-Uninstall seqCapture (which is sad):
+    $ ./install_linux64.sh
 
-$ cd seqCapture/
+**Uninstall (which is sad):**
 
-$ ./uninstall.sh
+   $ cd seqCapture/
+
+   $ ./uninstall.sh
