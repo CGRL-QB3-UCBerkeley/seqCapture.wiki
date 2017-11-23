@@ -81,31 +81,31 @@ Removing PCR/Optical duplicates (`-R 1`); using 10 threads (`-k 10`); merging ov
     (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -R 1 -q 20 -M 0 -k 10 -h 50 -z
 
 
-Note that -R 1, -M 0, and -q 20 are default values. Therefore the above command can be simply written as: 
+Note that `-R 1`, `-M 0`, and `-q 20` are default values. Therefore the above command can be simply written as: 
 
 
     (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -q  -k 10 -h 50 -z 
 
 
-If Nextera adapters are used and needed to be trimmed: 
+If Nextera adapters (`-n`) are used and needed to be trimmed: 
 
 
     (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -n ...[other desired options]...
 
 
-For RNAseq reads you may wish to keep unmerged PE reads:
+For RNAseq reads you may wish to keep unmerged PE reads (`-M 1`):
 
 
     (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -M 1 ...[other desired options]...
 
 
-If read error correction is desired (using bfc (-N 1) as an example; assuming 25m target size including targeted and flanking sequences (-G 25m)):
+If read error correction is desired (using bfc (`-N 1`) as an example; assuming 25m target size including targeted and flanking sequences (`-G 25m`)):
 
 
     (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -N 1 -G 25m  ...[other desired options]...
 
 
-For sequence data derived from museum samples (-A), this module can call mapDamage2.0 to recalibrate base quality of the cleaned reads [needs to be tested]. A reference genome (-B ref.fa) is required for alignment. 
+For sequence data derived from museum samples (`-A`), this module can call mapDamage2.0 to recalibrate base quality of the cleaned reads. A reference genome (`-B ref.fa`) is required for alignment. Note this part of function still needs to be tested with more data
 
 
     (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -A -B ref.fa 
@@ -179,7 +179,7 @@ Store fastq reads (e.g. Sample1_L001_R1_001.fastq.gz, Sample2_L001_R1_001.fastq.
 
 The usage is similar to those that are shown above in processing PE reads. However, reads deduplication and base quality recalibration for museum DNA is not applicable for SE reads. Nextera adapter trimming is not implemented in this module as it is rarely used. 
 
-A simple example: here we use most default values for various options; we also would like to generate quality report of cleaned reads using FASTQC (-z): 
+A simple example: here we use most default values for various options; we also would like to generate quality report of cleaned reads using FASTQC (`-z`): 
 
     (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -z
 
