@@ -7,6 +7,7 @@
     Usage: seqCap cleanpe  [options]
     
     Options:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 -f     DIR      Path to the folder of raw fastq files
 -o     DIR      Path to the results folder 
 -c     FILE     Contaminant file
@@ -58,5 +59,5 @@
 
 Note: 1) do not do error correction (-N/-T) for museum DNA samples!
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
