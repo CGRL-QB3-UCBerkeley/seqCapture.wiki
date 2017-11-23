@@ -1,1 +1,1 @@
-raw read clean
+[raw read clean](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/raw-read-clean)raw read clean
