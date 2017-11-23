@@ -2,9 +2,9 @@
 ***
 ***
 ## Phylogenetic datasets 
-[Step 1: Raw reads clean](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Raw-reads-clean)
+- [Step 1: Raw reads clean](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Raw-reads-clean)
 
-[Step 2: De novo assembly](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/De-novo-assembly)
+- [Step 2: De novo assembly](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/De-novo-assembly)
 
 Step 3: Finding in-target assemblies
 
