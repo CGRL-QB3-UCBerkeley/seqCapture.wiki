@@ -76,11 +76,13 @@ Store fastq reads (e.g. Sample1_L001_R1_001.fastq.gz, Sample1_L001_R2_001.fastq.
 (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -R 1 -q 20 -M 0 -k 10 -h 50 -z
 
 `
+
 Note that -R 1, -M 0, and -q 20 are default values. Therefore the above command can be simply written as: 
 
 `
 (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -q  -k 10 -h 50 -z 
 `
+
 2. If Nextera adapters are used and needed to be trimmed: 
 
 `
