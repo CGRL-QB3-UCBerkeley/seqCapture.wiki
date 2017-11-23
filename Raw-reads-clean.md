@@ -43,7 +43,7 @@
                 Adapters ONLY [null]
 
 ####  Error correction is only recommended for de novo assemblies  ####
-####  DO NOT run error correction for alignment based analyses ####
+####  DO NOT run error correction for variant calling ####
 
 -N     INT      error correction
                 0 = no error correction -- default
