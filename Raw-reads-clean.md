@@ -133,12 +133,12 @@ Single end reads:
 
 Command and options:
 
-    (seqCapture) $ seqCapture cleanse
-
-    Usage: seqCapture cleanse  [options]
-
-    Options:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+(seqCapture) $ seqCapture cleanse
+
+Usage: seqCapture cleanse  [options]
+
+Options:
 
 -f     DIR      Path to the folder of raw fastq files
 -o     DIR      Path to the results folder
