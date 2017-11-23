@@ -5,30 +5,31 @@
 
 1. Obtain the latest version of seqCapture:
 
-    `$ git clone https://github.com/CGRL-QB3-UCBerkeley/seqCapture.git`
+    $ git clone https://github.com/CGRL-QB3-UCBerkeley/seqCapture.git
 
 2. Download your own [GATK](https://software.broadinstitute.org/gatk/download/). You will need to be registered and logged into the GATK forum to access the download. Place your GenomeAnalysisTK.jar to the diretory "seqCapture/dependencies/morePackages":
 
-    `$ cp /path/to/GenomeAnalysisTK.jar  seqCapture/dependencies/morePackages`
+    $ cp /path/to/GenomeAnalysisTK.jar  seqCapture/dependencies/morePackages
 
 3. Install [Miniconda2](https://conda.io/miniconda.html). NOTE: the current version only supports Miniconda2 (Python2.7)
    
-    `$ bash Miniconda2-latest-xxxx-x86_64.sh`
+    $ bash Miniconda2-latest-xxxx-x86_64.sh
 
 4. Install seqCapture:
 
-    `$ cd seqCapture/`
+    $ cd seqCapture/
 
     4.1 for MacOS users:
 
-        `$ ./install_osx64.sh`
+        $ ./install_osx64.sh
     
     4.2 for linux users
 
-        `$ ./install_linux64.sh`
+        $ ./install_linux64.sh
 
 
 **Uninstall (which is sad):**
 
-    `$ cd seqCapture/`
-    `$ ./uninstall.sh`
+    $ cd seqCapture/
+
+    $ ./uninstall.sh
