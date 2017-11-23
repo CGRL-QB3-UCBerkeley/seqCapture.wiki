@@ -1,4 +1,4 @@
-### Phylogenetic datasets 
+Phylogenetic datasets 
    step 1: Raw reads clean
    step 2: De novo assembly
    step 3: Finding in-target assemblies
