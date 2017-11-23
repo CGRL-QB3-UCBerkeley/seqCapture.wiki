@@ -170,3 +170,31 @@ Options:
                 for transcriptomic data set this to 50m [50m] 
 `````````````````````````````
 
+
+**Prepare input for the run:**
+
+Store fastq reads (e.g. Sample1_L001_R1_001.fastq.gz, Sample2_L001_R1_001.fastq.gz, Sample3_L001_R1_001.fastq.gz,...) for each and all samples in the same folder "raw_reads_dir". For other input files please refer to paired "Prepare input for the run" for the PE reads.
+
+**Usage examples:**
+
+The usage is similar to those that are shown above in processing PE reads. However, reads deduplication and base quality recalibration for museum DNA is not applicable for SE reads. Nextera adapter trimming is not implemented in this module as it is rarely used. 
+
+A simple example: here we use most default values for various options; we also would like to generate quality report of cleaned reads using FASTQC (`-z`): 
+
+    (seqCapture) $ seqCapture cleanse -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -z
+
+
+**Output**
+
+This module creates a diretory named "pre-clean" inside "raw_reads_dir". Original raw fastq reads for each sample are slightly reformatted, with renamed sequence headers and stored in "pre-clean" 
+
+The resulting cleaned reads for each sample are stored in "resultdir", two files are generated per sample. For example for Sample1:
+
+    (seqCapture) $ ls resultdir/
+    Sample1_1_final.fq (cleaned forward reads)
+    Sample1.contam.out (reads likely sourced from contaminations and depleted from Sample1_1_final.fq)
+
+If FASTQC is called then an additional diretory "evaluation" can be seen in "resultdir". FASTQC report for each fastq file is stored in this diretory
+
+
+
