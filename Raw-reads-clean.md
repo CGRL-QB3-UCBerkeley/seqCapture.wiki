@@ -1,7 +1,9 @@
-#The first step of the workflow is to clean up raw data, which includes trimming for quality, removing adapters, merging overlapping reads, removing duplicates and reads sourced from contamination. 
+# The first step of the workflow is to clean up raw data, which includes trimming for quality, removing adapters, merging overlapping reads, removing duplicates and reads sourced from contamination.
+ 
 ***
+# Paired end reads:
 
-## Command and options:
+# Command and options:
 
     (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe
     Usage: seqCap cleanpe  [options]
@@ -52,8 +54,10 @@
 #### rescale qualty scores for museum DNA:
 -A              Sequence are from museum samples [null]
 -B     FILE     a reference genome for alignment (for popgen projects)
--C     FOLDER   a folder with individual assemblies as references (for phylogenetic projects)
--D     INT      Maximum alignment score acceptable for the best alignment. Recommend use 150-180  
+-C     FOLDER   a folder with individual assemblies as references 
+                (for phylogenetic projects)
+-D     INT      Maximum alignment score acceptable for the best alignment. 
+                Recommend use 150-180  
                 (roughly 5-6 mismatches are allowed per read) [180].
 -S              save DNA damage stats report? [null]                                
 
