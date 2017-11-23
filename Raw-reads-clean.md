@@ -71,6 +71,12 @@ Options:
 Note: 1) do not do error correction (-N) for museum DNA samples!
 ```````````````````````````````````````````
 
+***
+
+
+***
+
+
 **Prepare input for the run:**
 
 Store fastq reads (e.g. Sample1_L001_R1_001.fastq.gz, Sample1_L001_R2_001.fastq.gz, Sample2_L001_R1_001.fastq.gz, Sample2_L001_R2_001.fastq.gz...) for each and all samples in the same folder "raw_reads_dir". Store sequences of possible source contaminations in a multi-fasta format in "contaminant.fasta".  
