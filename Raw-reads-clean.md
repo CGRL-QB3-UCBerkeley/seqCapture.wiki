@@ -179,7 +179,7 @@ The usage is similar to those that are shown above in processing PE reads. Howev
 
 A simple example: here we use most default values for various options; we also would like to generate quality report of cleaned reads using FASTQC (`-z`): 
 
-    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -z
+    (seqCapture) $ seqCapture cleanse -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -z
 
 
 **Output**
