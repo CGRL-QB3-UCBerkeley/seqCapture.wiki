@@ -6,6 +6,7 @@
 **Command and options**:
 
     (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe
+
     Usage: seqCap cleanpe  [options]
 
     Options:
@@ -38,7 +39,8 @@
 
 #### The above assumes trimming Truseq adapters only
 #### For trimming Nextera PE transposase adapters
--n              If n is supplied assuming trimming Nextera PE transposase Adapters ONLY [null]
+-n              If n is supplied assuming trimming Nextera PE transposase 
+                Adapters ONLY [null]
 
 ####  Error correction is only recommended for de novo assemblies  ####
 ####  DO NOT run error correction for alignment based analyses ####
@@ -61,12 +63,12 @@
                 (roughly 5-6 mismatches are allowed per read) [180].
 -S              save DNA damage stats report? [null]                                
 
-Note: 1) do not do error correction (-N/-T) for museum DNA samples!
+Note: 1) do not do error correction (-N) for museum DNA samples!
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-**Prepare for the run:**
+**Prepare input for the run:**
 Store fastq reads (e.g. Sample1_L001_R1_001.fastq.gz, Sample1_L001_R2_001.fastq.gz, Sample2_L001_R1_001.fastq.gz, Sample2_L001_R2_001.fastq.gz...) for each and all samples in the same folder "raw_reads_dir". Store sequences of possible source contaminations in a multi-fasta format in "contaminant.fasta".  
 
 **Usage examples:**
@@ -80,7 +82,6 @@ Note that -R 1, -M 0, and -q 20 are default values. Therefore the above command 
 
 
     (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -q  -k 10 -h 50 -z 
-
 
 
 If Nextera adapters are used and needed to be trimmed: 
@@ -101,7 +102,7 @@ If read error correction is desired (using bfc (-N 1) as an example; assuming 25
     (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -N 1 -G 25m  ...[other desired options]...
 
 
-For sequence data derived from museum samples (-A ), this module can call mapDamage2.0 to recalibrate base quality of the cleaned reads [needs to be tested]. A reference genome (-B ref.fa) is required for alignment. 
+For sequence data derived from museum samples (-A), this module can call mapDamage2.0 to recalibrate base quality of the cleaned reads [needs to be tested]. A reference genome (-B ref.fa) is required for alignment. 
 
 
     (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -A -B ref.fa 
