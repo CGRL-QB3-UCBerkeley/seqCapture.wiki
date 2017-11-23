@@ -110,12 +110,16 @@ For sequence data derived from museum samples (-A), this module can call mapDama
 
 **Output**
 
-This module creates a diretory named "pre-clean" inside "raw_reads_dir". In "pre-clean" there is another diretory "original". Original raw fastq reads are slightly reformatted and stored in "original" and the deduplicated copies are stored in "pre-clean". 
+This module creates a diretory named "pre-clean" inside "raw_reads_dir". In "pre-clean" there is another diretory "original". Original raw fastq reads for each samples are slightly reformatted, renamed and stored in "original" and their deduplicated copies are stored in "pre-clean". 
 
 The resulting cleaned reads are stored in "resultdir", four files are generated per sample. For example for Sample1:
+
 Sample1_1_final.fastq (forward reads that can not be merged)
+
 Sample1_2_final.fastq (reverse reads that can not be merged)
+
 Sample1_u_final.fastq (merged overlapping PE reads)
+
 Sample.contam.out (header of reads likely sourced from contaminations)
 
 
