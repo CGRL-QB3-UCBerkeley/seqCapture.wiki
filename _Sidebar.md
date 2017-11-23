@@ -1,10 +1,17 @@
 ## Phylogenetic datasets 
-step 1: Raw reads clean
-step 2: De novo assembly 
-step 3: Finding in-target assemblies
-step 4: Reconstructing contigs
-step 5: Multi-species alignment (MSA)
-step 6: Generating output files for downstream analyses
-
+Step 1: Raw reads clean
+***
+Step 2: De novo assembly
+***
+Step 3: Finding in-target assemblies
+***
+Step 4: Reconstructing contigs
+***
+Step 5: Multi-species alignment (MSA)
+***
+Step 6: Generating output files for downstream analyses
+***
 Optional:
+***
 step 7: population genetic summary statistics(e.g. Fst, Dxy, MK test etc.) 
+***
