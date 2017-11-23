@@ -8,11 +8,11 @@ This is the fist step of the workflow and is to clean up raw data (fastq.gz), wh
 
 **Command and options**:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    (seqCap) $ seqCapture cleanpe
+(seqCap) $ seqCapture cleanpe
 
-    Usage: seqCapture cleanpe  [options]
+Usage: seqCapture cleanpe  [options]
 
-    Options:
+Options:
 
 -f     DIR      Path to the folder of raw fastq files
 -o     DIR      Path to the results folder 
