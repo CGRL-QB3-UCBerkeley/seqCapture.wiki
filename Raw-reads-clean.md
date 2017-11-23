@@ -114,11 +114,11 @@ This module creates a diretory named "pre-clean" inside "raw_reads_dir". In "pre
 
 The resulting cleaned reads are stored in "resultdir", four files are generated per sample. For example for Sample1:
 
-Sample1_1_final.fastq (forward reads that can not be merged)
+Sample1_1_final.fastq (cleaned forward reads that can not be merged)
 
-Sample1_2_final.fastq (reverse reads that can not be merged)
+Sample1_2_final.fastq (cleaned reverse reads that can not be merged)
 
-Sample1_u_final.fastq (merged overlapping PE reads)
+Sample1_u_final.fastq (merged overlapping cleaned PE reads)
 
 Sample.contam.out (header of reads likely sourced from contaminations)
 
