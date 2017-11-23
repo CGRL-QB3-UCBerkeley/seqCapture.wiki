@@ -8,6 +8,8 @@ This is the fist step of the workflow and is to clean up raw data (fastq.gz), wh
 
 **Command and options**:
 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 (seqCap) $ seqCapture cleanpe
 
 Usage: seqCapture cleanpe  [options]
@@ -68,7 +70,8 @@ Options:
 
 Note: 1) do not do error correction (-N) for museum DNA samples!
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 
 **Prepare input for the run:**
 
