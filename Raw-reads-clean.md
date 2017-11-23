@@ -71,11 +71,6 @@ Options:
 Note: 1) do not do error correction (-N) for museum DNA samples!
 ```````````````````````````````````````````
 
-***
-
-
-***
-
 
 **Prepare input for the run:**
 
@@ -138,7 +133,7 @@ Single end reads:
 Command and options:
 
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+````````````````````````````````````````
 (seqCapture) $ seqCapture cleanse
 
 Usage: seqCapture cleanse  [options]
@@ -173,8 +168,7 @@ Options:
                 [0]
 -G     INT      if N=1 approx genome size (k/m/g allowed)
                 for transcriptomic data set this to 50m [50m] 
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+``````````````````````````````
 
 **Prepare input for the run:**
 
