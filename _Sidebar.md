@@ -34,7 +34,7 @@ Optional:
 Step 7: Variant calling and allele frequency estimate through ANGSD
 ***
 ***
-## ## Population genetic datasets (with pre-existing reference)
+## Population genetic datasets (with pre-existing reference)
 Step 1: Raw reads clean
 
 Step 2: Aligning reads again pre-existing reference
