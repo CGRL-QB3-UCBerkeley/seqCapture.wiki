@@ -83,27 +83,26 @@ Note that -R 1, -M 0, and -q 20 are default values. Therefore the above command 
 
 
 
-2. If Nextera adapters are used and needed to be trimmed: 
+If Nextera adapters are used and needed to be trimmed: 
 
 
     (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -n ...[other desired options]...
 
 
-
-3. For RNAseq reads you may wish to keep unmerged PE reads:
+For RNAseq reads you may wish to keep unmerged PE reads:
 
 
     (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -M 1 ...[other desired options]...
 
 
-4. If read error correction is desired (using bfc (-N 1) as an example; assuming 25m target size including targeted and flanking sequences (-G 25m)):
+If read error correction is desired (using bfc (-N 1) as an example; assuming 25m target size including targeted and flanking sequences (-G 25m)):
 
 
-(seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -N 1 -G 25m  ...[other desired options]...
+    (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -N 1 -G 25m  ...[other desired options]...
 
 
-5. For sequence data derived from museum samples (-A ), this module can call mapDamage2.0 to recalibrate base quality of the cleaned reads [needs to be tested]. A reference genome (-B ref.fa) is required for alignment. 
+For sequence data derived from museum samples (-A ), this module can call mapDamage2.0 to recalibrate base quality of the cleaned reads [needs to be tested]. A reference genome (-B ref.fa) is required for alignment. 
 
 
-(seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -A -B ref.fa 
+    (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -A -B ref.fa 
 
