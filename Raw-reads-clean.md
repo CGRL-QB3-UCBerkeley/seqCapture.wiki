@@ -165,9 +165,9 @@ Command and options:
                 1 = using bfc (when number of reads is < 30 million)
                 2 = using Rcorrector (when number of reads is >= 30 million)
                 [0]
--G     INT      if N=1 approx genome size (k/m/g allowed)
+    -G     INT      if N=1 approx genome size (k/m/g allowed)
                 for transcriptomic data set this to 50m [50m] 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 
 
 **Prepare input for the run:**
