@@ -131,9 +131,7 @@ Command and options:
 
     (seqCapture) $ seqCapture cleanse
 
-
     Usage: seqCapture cleanse  [options]
-
 
     Options:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
