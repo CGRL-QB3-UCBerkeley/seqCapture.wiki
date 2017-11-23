@@ -44,7 +44,7 @@
     
          (seqCapture) $ seqCapture
 
-## **seqCapture reference**          
+## **Contact:**          
         
 
 
