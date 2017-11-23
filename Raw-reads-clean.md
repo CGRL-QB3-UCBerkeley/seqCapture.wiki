@@ -196,4 +196,7 @@ If FASTQC is called then an additional diretory "evaluation" can be seen in "res
 
 
 
+
+
+
 **END**
