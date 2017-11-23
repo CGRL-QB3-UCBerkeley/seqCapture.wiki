@@ -23,6 +23,6 @@ for linux users
 
 **Uninstall (which is sad):**
 
-   $ cd seqCapture/
+    $ cd seqCapture/
 
-   $ ./uninstall.sh
+    $ ./uninstall.sh
