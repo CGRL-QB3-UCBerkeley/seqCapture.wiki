@@ -9,7 +9,7 @@
 
 2. Download your own [GATK](https://software.broadinstitute.org/gatk/download/). You will need to be registered and logged into the GATK forum to access the download. Place your GenomeAnalysisTK.jar to the diretory "seqCapture/dependencies/morePackages":
 
-    $ cp /path/to/GenomeAnalysisTK.jar  seqCapture/dependencies/morePackages
+     $ cp /path/to/GenomeAnalysisTK.jar  seqCapture/dependencies/morePackages
 
 3. Install [Miniconda2](https://conda.io/miniconda.html). NOTE: the current version only supports Miniconda2 (Python2.7)
    
