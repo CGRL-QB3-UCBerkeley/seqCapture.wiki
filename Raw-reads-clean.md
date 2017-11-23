@@ -7,13 +7,13 @@ This is the fist step of the workflow and is to clean up raw data (fastq.gz), wh
 **Paired end reads:**
 
 **Command and options**:
-
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     (seqCap) $ seqCapture cleanpe
 
     Usage: seqCapture cleanpe  [options]
 
     Options:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 -f     DIR      Path to the folder of raw fastq files
 -o     DIR      Path to the results folder 
 -c     FILE     Contaminant file
