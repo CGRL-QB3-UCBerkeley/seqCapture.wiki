@@ -1,7 +1,7 @@
 # seqCapture
 ## Bioinformatic workflow for analyzing sequence capture NGS dataset
 
-**Install**:
+## **Install**:
 
 1. Obtain the latest version of seqCapture:
 
