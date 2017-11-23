@@ -71,11 +71,12 @@ Note: 1) do not do error correction (-N) for museum DNA samples!
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Prepare input for the run:**
+
 Store fastq reads (e.g. Sample1_L001_R1_001.fastq.gz, Sample1_L001_R2_001.fastq.gz, Sample2_L001_R1_001.fastq.gz, Sample2_L001_R2_001.fastq.gz...) for each and all samples in the same folder "raw_reads_dir". Store sequences of possible source contaminations in a multi-fasta format in "contaminant.fasta".  
 
 **Usage examples:**
 
-Removing PCR/Optical duplicates (-R 1); using 10 threads (-k 10); merging overlapping PE reads(-M 0); trimmomatic trimming length cutoff of 50bp (-h 50); assuming Truseq adapters (without using -n); base quality trimming of 20 (-q 20); evaluate quality of cleaned reads using FASTQC (-z): 
+Removing PCR/Optical duplicates (-R 1); using 10 threads (-k 10); merging overlapping paired end reads (-M 0); trimmomatic trimming length cutoff of 50bp (-h 50); assuming Truseq adapters (without using -n); base quality trimming threshold of Phred Q20 (-q 20); evaluating and summarizing quality of cleaned reads using FASTQC (-z): 
 
     (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -R 1 -q 20 -M 0 -k 10 -h 50 -z
 
@@ -111,7 +112,7 @@ For sequence data derived from museum samples (-A), this module can call mapDama
 
 **Output**
 
-This module creates a diretory named "pre-clean" inside "raw_reads_dir". In "pre-clean" there is another diretory "original". Original raw fastq reads for each samples are slightly reformatted, renamed and stored in "original" and their deduplicated copies are stored in "pre-clean". 
+This module creates a diretory named "pre-clean" inside "raw_reads_dir". In "pre-clean" there is another diretory "original". Original raw fastq reads for each sample are slightly reformatted, with renamed sequence headers and stored in "original" and their deduplicated copies are stored in "pre-clean". 
 
 The resulting cleaned reads are stored in "resultdir", four files are generated per sample. For example for Sample1:
 
@@ -122,6 +123,8 @@ Sample1_2_final.fastq (cleaned reverse reads that can not be merged)
 Sample1_u_final.fastq (merged overlapping cleaned PE reads)
 
 Sample.contam.out (header of reads likely sourced from contaminations)
+
+If FASTQC is called then an additional diretory "evaluation" can be seen in "resultdir". FASTQC report for each fastq file is stored in this diretory
 
 ***
 
@@ -168,4 +171,31 @@ Command and options:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+**Prepare input for the run:**
 
+Store fastq reads (e.g. Sample1_L001_R1_001.fastq.gz, Sample2_L001_R1_001.fastq.gz, Sample3_L001_R1_001.fastq.gz,...) for each and all samples in the same folder "raw_reads_dir". For other input files please refer to paired "Prepare input for the run" for the PE reads.
+
+**Usage examples:**
+
+The usage is similar to those that are shown above in processing PE reads. However, reads deduplication and base quality recalibration for museum DNA is not applicable for SE reads. Nextera adapter trimming is not implemented in this module as it is rarely used. 
+
+A simple example: here we use most default values for various options; we also would like to generate quality report of cleaned reads using FASTQC (-z): 
+
+    (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -z
+
+
+**Output**
+
+This module creates a diretory named "pre-clean" inside "raw_reads_dir". Original raw fastq reads for each sample are slightly reformatted, with renamed sequence headers and stored in "pre-clean" 
+
+The resulting cleaned reads for each sample are stored in "resultdir", two files are generated per sample. For example for Sample1:
+
+Sample1_1_final.fastq (cleaned forward reads )
+
+Sample.contam.out (Reads likely sourced from contaminations and are depleted from Sample1_1_final.fastq)
+
+If FASTQC is called then an additional diretory "evaluation" can be seen in "resultdir". FASTQC report for each fastq file is stored in this diretory
+
+
+
+**END**
