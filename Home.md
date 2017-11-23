@@ -34,12 +34,12 @@
 
          $ ./uninstall.sh
    
-**Use seqCapture**
+**Use seqCapture:**
 1. Activate the conda environment
 
          $ source activate seqCapture
 
-note: To deactivate an environment, run source deactivate.
+   note: To deactivate an environment, run "source deactivate"
 
 2. Print out all seqCapture commands         
     
