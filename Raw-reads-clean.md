@@ -108,7 +108,8 @@ For sequence data derived from museum samples (-A), this module can call mapDama
 
     (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -A -B ref.fa 
 
-**output**
+**Output**
+
 This module creates a diretory named "pre-clean" inside "raw_reads_dir". In "pre-clean" there is another diretory "original". Original raw fastq reads are slightly reformatted and stored in "original" and the deduplicated copies are stored in "pre-clean". 
 
 The resulting cleaned reads are stored in "resultdir", four files are generated per sample. For example for Sample1:
