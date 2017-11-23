@@ -76,6 +76,9 @@ Note: 1) do not do error correction (-N) for museum DNA samples!
 
 Store fastq reads (e.g. Sample1_L001_R1_001.fastq.gz, Sample1_L001_R2_001.fastq.gz, Sample2_L001_R1_001.fastq.gz, Sample2_L001_R2_001.fastq.gz...) for each and all samples in the same folder "raw_reads_dir". Store sequences of possible source contaminations in a multi-fasta format in "contaminant.fasta". 
 
+Raw reads naming convention:
+- In order for the module to recognize the fastq files, it must be named as LibraryName_L00x_R[1|2]_00x.fastq.gz, where x can be any numbers.
+
 Special cases of input libraries: 
 
 - Sometimes you may get multiple sets for each forward or reverse reads:  Sample1_L001_R1_**001**.fastq.gz, 
@@ -83,6 +86,8 @@ Sample1_L001_R1_**002**.fastq.gz, Sample1_L001_R1_**003**.fastq.gz ... Sample1_L
 - Sometimes you may get the same libraries sequenced in multiple lanes:  Sample1_ **L001**_ R1_001.fastq.gz, Sample1_ **L002**_ R1_001.fastq.gz, Sample1_ **L001**_ R2_001.fastq.gz,  Sample1_ **L002**_ R2_001.fastq.gz ... 
 
 In the above cases, simply place all these files in "raw_reads_dir" and this script will combine data derived from multiple sets or multiple lanes before deduplication. 
+
+
 
 **Usage examples:**
 
