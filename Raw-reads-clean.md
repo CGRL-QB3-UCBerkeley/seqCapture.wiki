@@ -7,7 +7,7 @@ This is the fist step of the workflow and is to clean up raw data (fastq.gz), wh
 **Paired end reads:**
 
 **Command and options**:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 (seqCap) $ seqCapture cleanpe
 
 Usage: seqCapture cleanpe  [options]
@@ -168,6 +168,7 @@ Command and options:
 
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 
 **Prepare input for the run:**
 
