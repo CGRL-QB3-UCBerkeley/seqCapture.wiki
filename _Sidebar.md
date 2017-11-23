@@ -20,7 +20,7 @@ Step 7: population genetic summary statistics(e.g. Fst, Dxy, MK test etc.)
 ***
 ***
 ## Population genetic datasets (without a pre-existing reference)
-Step 1: Raw reads clean
+[Step 1: Raw reads clean](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Raw-reads-clean)
 
 Step 2: De novo assembly
 
@@ -38,7 +38,7 @@ Step 7: Variant calling and allele frequency estimate through ANGSD
 ***
 ***
 ## Population genetic datasets (with a pre-existing reference)
-Step 1: Raw reads clean
+[Step 1: Raw reads clean](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Raw-reads-clean)
 
 Step 2: Aligning reads again pre-existing reference
 
