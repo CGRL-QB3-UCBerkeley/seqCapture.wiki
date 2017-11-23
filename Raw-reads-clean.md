@@ -8,9 +8,9 @@ This is the fist step of the workflow and is to clean up raw data (fastq.gz), wh
 
 **Command and options**:
 
-    (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe
+    (seqCap) $ seqCapture cleanpe
 
-    Usage: seqCap cleanpe  [options]
+    Usage: seqCapture cleanpe  [options]
 
     Options:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -77,37 +77,37 @@ Store fastq reads (e.g. Sample1_L001_R1_001.fastq.gz, Sample1_L001_R2_001.fastq.
 
 Removing PCR/Optical duplicates (-R 1); using 10 threads (-k 10); merging overlapping PE reads(-M 0); trimmomatic trimming length cutoff of 50bp (-h 50); assuming Truseq adapters (without using -n); base quality trimming of 20 (-q 20); evaluate quality of cleaned reads using FASTQC (-z): 
 
-    (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -R 1 -q 20 -M 0 -k 10 -h 50 -z
+    (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -R 1 -q 20 -M 0 -k 10 -h 50 -z
 
 
 Note that -R 1, -M 0, and -q 20 are default values. Therefore the above command can be simply written as: 
 
 
-    (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -q  -k 10 -h 50 -z 
+    (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -q  -k 10 -h 50 -z 
 
 
 If Nextera adapters are used and needed to be trimmed: 
 
 
-    (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -n ...[other desired options]...
+    (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -n ...[other desired options]...
 
 
 For RNAseq reads you may wish to keep unmerged PE reads:
 
 
-    (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -M 1 ...[other desired options]...
+    (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -M 1 ...[other desired options]...
 
 
 If read error correction is desired (using bfc (-N 1) as an example; assuming 25m target size including targeted and flanking sequences (-G 25m)):
 
 
-    (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -N 1 -G 25m  ...[other desired options]...
+    (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -N 1 -G 25m  ...[other desired options]...
 
 
 For sequence data derived from museum samples (-A), this module can call mapDamage2.0 to recalibrate base quality of the cleaned reads [needs to be tested]. A reference genome (-B ref.fa) is required for alignment. 
 
 
-    (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -A -B ref.fa 
+    (seqCapture) kebi@NachmanAnalysis:~$ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -A -B ref.fa 
 
 **Output**
 
@@ -123,5 +123,51 @@ Sample1_u_final.fastq (merged overlapping cleaned PE reads)
 
 Sample.contam.out (header of reads likely sourced from contaminations)
 
+***
+
+Single end reads:
+
+Command and options:
+
+(seqCapture) $ seqCapture cleanse
+
+
+Usage: seqCapture cleanse  [options]
+
+
+Options:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-f     DIR      Path to the folder of raw fastq files
+-o     DIR      Path to the results folder
+-c     FILE     Contaminant file
+-m     FLOAT    percent similarity to contaminant file to
+                consider a read to be a contaminant
+                [0.90]
+-k     INT      Number of threads needed for bowtie2 alignment 
+                (remove contamination), skewer(trimming adapters),
+                trimmomatic (trimming adapters and low qual), read 
+                error correction (for de novo assemblies) [4]
+-q     INT      Quality trimming threhold [20]
+-d     CHAR     The particular library that you like to process,
+                if "all" is specified, all libraries in the folder
+                (-f) will be processed sequenctially [all]
+-h     INT      Trimmomatic trimming length cutoff [36]
+-z              If z is supplied, use fastQC to evaluate
+                cleaned sequence reads [null]
+
+####  Error correction is only recommended for de novo assemblies  ####
+####  DO NOT run error correction for alignment based analyses ####
+
+-N     INT      error correction
+                0 = no error correction -- default
+                1 = using bfc (when number of reads is < 30 million)
+                2 = using Rcorrector (when number of reads is >= 30 million)
+                [0]
+-G     INT      if N=1 approx genome size (k/m/g allowed)
+                for transcriptomic data set this to 50m [50m] 
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
