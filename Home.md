@@ -39,7 +39,7 @@
 
          $ source activate seqCapture
 
-   note: To deactivate an environment, run "source deactivate"
+   Note: to deactivate an environment, run "source deactivate"
 
 2. Print out all seqCapture commands         
     
