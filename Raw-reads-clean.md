@@ -1,6 +1,7 @@
 **This is the fist step of the workflow and is to clean up raw data (fastq.gz), which includes trimming for quality, removing adapters, merging overlapping reads, removing duplicates and reads sourced from contamination. This module not only works for sequence capture data, but also works for WGS and RNAseq data (example given below) **
  
 ***
+
 **Paired end reads:**
 
 **Command and options**:
@@ -106,4 +107,15 @@ For sequence data derived from museum samples (-A), this module can call mapDama
 
 
     (seqCap) kebi@NachmanAnalysis:~$ seqCap cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -A -B ref.fa 
+
+**output**
+This module creates a diretory named "pre-clean" inside "raw_reads_dir". In "pre-clean" there is another diretory "original". Original raw fastq reads are slightly reformatted and stored in "original" and the deduplicated copies are stored in "pre-clean". 
+
+The resulting cleaned reads are stored in "resultdir", four files are generated per sample. For example for Sample1:
+Sample1_1_final.fastq (forward reads that can not be merged)
+Sample1_2_final.fastq (reverse reads that can not be merged)
+Sample1_u_final.fastq (merged overlapping PE reads)
+Sample.contam.out (header of reads likely sourced from contaminations)
+
+
 
