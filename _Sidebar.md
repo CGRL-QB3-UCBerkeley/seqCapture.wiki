@@ -5,7 +5,7 @@
 ***
 
 ## Phylogenetic datasets 
-- [Step 1: Cleaning raw reads](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Raw-reads-clean)
+- [Step 1: Cleaning raw reads](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Cleaning-raw-reads)
 
 - [Step 2: De novo assembly](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/De-novo-assembly)
 
