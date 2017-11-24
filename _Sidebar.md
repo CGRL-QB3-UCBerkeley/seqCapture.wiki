@@ -1,9 +1,9 @@
-[## Main](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki)
+## [Main](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki)
 ***
-***
+
 ## Introduction
 ***
-***
+
 ## Phylogenetic datasets 
 - [Step 1: Raw reads clean](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Raw-reads-clean)
 
