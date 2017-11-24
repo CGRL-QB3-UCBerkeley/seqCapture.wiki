@@ -91,53 +91,53 @@ In the above cases, simply place all these files in "raw_reads_dir" and this scr
 
 **Usage examples:**
 
-Removing PCR/Optical duplicates (`-R 1`); using 10 threads (`-k 10`); merging overlapping paired end reads (`-M 0`); trimmomatic trimming length cutoff of 50bp (`-h 50`); assuming Truseq adapters (without using `-n`); base quality trimming threshold of Phred Q20 (`-q 20`); evaluating and summarizing quality of cleaned reads using FASTQC (`-z`): 
+Removing PCR/Optical duplicates (`-R 1`); using 10 threads (`-k 10`); merging overlapping paired end reads (`-M 0`); trimmomatic trimming length cutoff of 50bp (`-h 50`); assuming Truseq adapters (without using `-n`); base quality trimming threshold of Phred Q20 (`-q 20`); evaluating and summarizing quality of cleaned reads using FASTQC (`-z`); output cleaned reads to "cleaned_reads_dir": 
 
-    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -R 1 -q 20 -M 0 -k 10 -h 50 -z
+    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/cleaned_reads_dir -c contaminant.fasta -R 1 -q 20 -M 0 -k 10 -h 50 -z
 
 
 Note that `-R 1`, `-M 0`, and `-q 20` are default values. Therefore the above command can be simply written as: 
 
 
-    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -q  -k 10 -h 50 -z 
+    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/cleaned_reads_dir -c contaminant.fasta -q  -k 10 -h 50 -z 
 
 
 If Nextera adapters (`-n`) are used and needed to be trimmed: 
 
 
-    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -n ...[other desired options]...
+    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/cleaned_reads_dir -c contaminant.fasta -n ...[other desired options]...
 
 
 For RNAseq reads you may wish to keep unmerged PE reads (`-M 1`):
 
 
-    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -M 1 ...[other desired options]...
+    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/cleaned_reads_dir -c contaminant.fasta -M 1 ...[other desired options]...
 
 
 If read error correction is desired (using bfc (`-N 1`) as an example; assuming 25m target size including targeted and flanking sequences (`-G 25m`)):
 
 
-    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -N 1 -G 25m  ...[other desired options]...
+    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/cleaned_reads_dir -c contaminant.fasta -N 1 -G 25m  ...[other desired options]...
 
 
-For sequence data derived from museum samples (`-A`), this module can call mapDamage2.0 to recalibrate base quality of the cleaned reads. A reference genome (`-B ref.fa`) is required for alignment. Note this part of function still needs to be tested with more data
+For sequence data derived from museum samples (`-A`), this module can call mapDamage2.0 to recalibrate base quality of the cleaned reads. A reference genome (`-B ref.fa`) is required for alignment. Note this part of function has not been rigorously tested
 
 
-    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -A -B ref.fa 
+    (seqCapture) $ seqCapture cleanpe -f /path/to/raw_reads_dir -o /path/to/cleaned_reads_dir -c contaminant.fasta -A -B ref.fa 
 
 **Output**
 
 This module creates a diretory named "pre-clean" inside "raw_reads_dir". In "pre-clean" there is another diretory "original". Original raw fastq reads for each sample are slightly reformatted, with renamed sequence headers and stored in "original" and their deduplicated copies are stored in "pre-clean". 
 
-The resulting cleaned reads are stored in "resultdir", four files are generated per sample. For example for Sample1:
+The resulting cleaned reads are stored in "cleaned_reads_dir", four files are generated per sample. For example for Sample1:
 
-    (seqCapture) $ ls resultdir/
+    (seqCapture) $ ls cleaned_reads_dir/
     Sample1_1_final.fq (cleaned forward reads that can not be merged)
     Sample1_2_final.fq (cleaned reverse reads that can not be merged)
     Sample1_u_final.fq (merged overlapping cleaned PE reads)
     Sample1.contam.out (reads likely sourced from contaminations and depleted from the above files)
 
-If FASTQC is called then an additional diretory "evaluation" can be seen in "resultdir". FASTQC report for each fastq file is stored in this diretory
+If FASTQC is called then an additional diretory "evaluation" can be seen in "cleaned_reads_dir". FASTQC report for each fastq file is stored in this diretory
 
 ***
 
@@ -194,20 +194,20 @@ The usage is similar to those that are shown above in processing PE reads. Howev
 
 A simple example: here we use most default values for various options; we also would like to generate quality report of cleaned reads using FASTQC (`-z`): 
 
-    (seqCapture) $ seqCapture cleanse -f /path/to/raw_reads_dir -o /path/to/resultdir -c contaminant.fasta -z
+    (seqCapture) $ seqCapture cleanse -f /path/to/raw_reads_dir -o /path/to/cleaned_reads_dir -c contaminant.fasta -z
 
 
 **Output**
 
 This module creates a diretory named "pre-clean" inside "raw_reads_dir". Original raw fastq reads for each sample are slightly reformatted, with renamed sequence headers and stored in "pre-clean" 
 
-The resulting cleaned reads for each sample are stored in "resultdir", two files are generated per sample. For example for Sample1:
+The resulting cleaned reads for each sample are stored in "cleaned_reads_dir", two files are generated per sample. For example for Sample1:
 
     (seqCapture) $ ls resultdir/
     Sample1_1_final.fq (cleaned forward reads)
     Sample1.contam.out (reads likely sourced from contaminations and depleted from Sample1_1_final.fq)
 
-If FASTQC is called then an additional diretory "evaluation" can be seen in "resultdir". FASTQC report for each fastq file is stored in this diretory
+If FASTQC is called then an additional diretory "evaluation" can be seen in "cleaned_reads_dir". FASTQC report for each fastq file is stored in this diretory
 
 
 
