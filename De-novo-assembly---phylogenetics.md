@@ -39,9 +39,9 @@ Assembling each and all samples in "cleaned_reads_dir" and store raw assemblies 
 
 **Output**
 
-In "raw_assemblies_dir" a diretory "raw" is created where individual assemblies are stored:
+In "raw_assemblies_dir" individual assemblies are stored:
  
-    (seqCapture) $ ls raw_assemblies_dir/raw
+    (seqCapture) $ ls raw_assemblies_dir/
     Sample1.fasta Sample2.fasta ...... Samplen.fasta
 
 
