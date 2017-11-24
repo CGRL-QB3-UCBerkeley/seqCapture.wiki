@@ -1,4 +1,4 @@
-## Main
+[## Main](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki)
 ***
 ***
 ## Introduction
