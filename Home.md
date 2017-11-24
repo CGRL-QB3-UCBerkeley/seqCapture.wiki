@@ -11,7 +11,7 @@
 
          $ cp /path/to/GenomeAnalysisTK.jar  seqCapture/dependencies/morePackages
 
-3. Install [Miniconda2](https://conda.io/miniconda.html). NOTE: the current version only supports Miniconda2 (Python2.7)
+3. Install [Miniconda2](https://conda.io/miniconda.html). NOTE: the current version only supports Miniconda2 (Python2.7). If Miniconda3 (Python 3) is desired please contact the author.
    
          $ bash Miniconda2-latest-xxxx-x86_64.sh
 
