@@ -28,7 +28,7 @@ Options:
 After finishing running cleanpe, the cleaned reads of each samples are stored in diretory "cleaned_reads_dir", which is the input for this step.  
 
     (seqCapture) $ ls cleaned_reads_dir/
-    Sample1_1_final.fq Sample1_2_final.fq Sample1_u_final.fq Sample1.contam.out Sample2_1_final.fq  Sample2_2_final.fq Sample2_u_final.fq Sample2.contam.out ......  Samplen_1_final.fq  Samplen_2_final.fq Samplen_u_final.fq Samplen.contam.out
+    Sample1_1_final.fq Sample1_2_final.fq Sample1_u_final.fq Sample1.contam.out Sample2_1_final.fq  Sample2_2_final.fq \ Sample2_u_final.fq Sample2.contam.out ......  Samplen_1_final.fq  Samplen_2_final.fq Samplen_u_final.fq Samplen.contam.out
 
 **Usage examples:**
 
