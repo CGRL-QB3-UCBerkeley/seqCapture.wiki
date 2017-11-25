@@ -32,9 +32,9 @@ After finishing running cleanpe, the cleaned reads of each samples are stored in
 
 **Usage examples:**
 
-Assembling each and all samples in "cleaned_reads_dir" and store raw assemblies for each sample in "raw_assemblies_dir", and allocating 10 cpus (`-n 10`) for SPAdes assemblies. 
+Assembling each and all samples in "cleaned_reads_dir" and store raw assemblies for each sample in "raw_assemblies_dir"; choosing kmer lengths of 21, 33, 55, 77, 99, and 127 (`-kmer 21,33,55,77,99,127`); allocating 10 cpus (`-n 10`) for SPAdes assemblies. 
 
-    (seqCapture) $ seqCapture assemble -reads /path/to/cleaned_reads_dir/ -out raw_assemblies_dir -np 10
+    (seqCapture) $ seqCapture assemble -reads /path/to/cleaned_reads_dir/ -kmer 21,33,55,77,99,127 -out raw_assemblies_dir -np 10
 
 
 **Output**
