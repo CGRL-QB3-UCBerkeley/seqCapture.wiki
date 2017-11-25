@@ -33,10 +33,10 @@ Sample3_u_final.fq Sample3.contam.out Sample_15_final.fq  Sample_15_final.fq Sam
 
 Assembling each sample in "cleaned_reads_dir" and store raw assemblies for each sample in "raw_assemblies_dir", and allocating 10 cpus (-n 10) for SPAdes assemblies.
 
-(seqCapture) $ seqCapture assemble -reads /path/to/rep_samples_cleaned_reads_dir/ -out raw_assemblies_dir -np 10
+    (seqCapture) $ seqCapture assemble -reads /path/to/rep_samples_cleaned_reads_dir/ -out raw_assemblies_dir -np 10
 Output
 
 In "raw_assemblies_dir" individual assemblies are stored:
 
-(seqCapture) $ ls raw_assemblies_dir/
-Sample1.fasta Sample3.fasta Sample15.fasta
+    (seqCapture) $ ls raw_assemblies_dir/
+    Sample1.fasta Sample3.fasta Sample15.fasta
