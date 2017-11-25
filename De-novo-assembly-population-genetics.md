@@ -33,7 +33,7 @@ Sample3_u_final.fq Sample3.contam.out Sample_15_final.fq  Sample_15_final.fq Sam
 
 **Usage examples:**
 
-Assembling each sample in "cleaned_reads_dir" and store raw assemblies for each sample in "raw_assemblies_dir"; choosing kmer lengths of 21, 33, 55, 77, 99, and 127 (`-kmer 21,33,55,77,99,127`); allocating 10 cpus (`-n 10`) for SPAdes assemblies.
+Assembling each sample in "rep_samples_cleaned_reads_dir" and store raw assemblies for each sample in "raw_assemblies_dir"; choosing kmer lengths of 21, 33, 55, 77, 99, and 127 (`-kmer 21,33,55,77,99,127`); allocating 10 cpus (`-n 10`) for SPAdes assemblies.
 
     (seqCapture) $ seqCapture assemble -reads /path/to/rep_samples_cleaned_reads_dir/ -out raw_assemblies_dir -kmer 21,33,55,77,99,127 -np 10
 
