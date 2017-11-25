@@ -25,7 +25,7 @@ Step 7: population genetic summary statistics(e.g. Fst, Dxy, MK test etc.)
 ## Population genetic datasets (without a pre-existing reference)
 - [Step 1: Cleaning raw reads](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Cleaning-raw-reads)
 
-Step 2: De novo assembly
+- [Step 2: De novo assembly](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/De-novo-assembly-population-genetics)
 
 Step 3: Finding in-target assemblies
 
