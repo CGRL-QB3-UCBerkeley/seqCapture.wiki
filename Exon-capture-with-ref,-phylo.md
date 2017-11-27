@@ -1,6 +1,18 @@
 **Introduction:**
 
-If your project is designed using an pre-existing reference, the original RAD libraries that are used for in-house probe synthesis should be sequenced. Data from these libraries need to be analyzed using a RADseq data analytic pipeline. Mostly importantly, the clustered markers need to be rigorously filtered for redundancy (e.g. using self-blast). Only unique loci should be included in the targeted loci fasta file. For this technique, do not worry about filtering too much. Do worry about filtering not enough. 
+**Probe design:**
+Exon captures can be designed using an pre-existing reference. For phylogenetic projects, however, it is generally believed that probes should be designed based on ortholgous exons from multiple species. Species chosen should be representative to the phylogenetics tree of interest (e.g. representative species from major clades). For projects targeting on a shallow phylogenetic breath (e.g. <2% in sequence divergence), few or even one species could be sufficient as a reference for probe design. Because the reference genomes are companioned with a gff/gtf, selection of exons for each gene can be a relatively easy task. 
+
+One orthologous exon should be chose per gene per species. If multiple exons are chosen per gene, they must be joined by Ns (e.g. 39Ns). However it is really unnecessary to pick more than one exon per gene. The key is to use as many independent markers as possible. 
+
+In final targeted loci fasta file, the sequences present should be looking like this:
+
+
+
+For more details about probe design please refer to another workflow describe here. 
+
+
+RAD libraries that are used for in-house probe synthesis should be sequenced. Data from these libraries need to be analyzed using a RADseq data analytic pipeline. Mostly importantly, the clustered markers need to be rigorously filtered for redundancy (e.g. using self-blast). Only unique loci should be included in the targeted loci fasta file. For this technique, do not worry about filtering too much. Do worry about filtering not enough. 
 
 
 **Prepare input for the run:**
