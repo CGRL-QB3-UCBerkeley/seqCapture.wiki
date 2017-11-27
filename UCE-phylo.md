@@ -18,7 +18,7 @@ For example in this case we have all raw assemblies present in "raw_assemblies_d
 
 Assuming random markers (UCE in this category `-e 4` ); In each individual raw assembly, eliminating any contigs shorter then 150bp (`-L 150`); only considering a match if a contig and a targeted locus shared at 80% sequencing similarity (`-p 80`); 20% overlap is allowed between adjoining assembled contigs mapping to the same target and if more than that, one of them (usually the shorted one) is trimmed off (`-d 20`); retaining 500bp+/- flanking regions around each targeted locus in the resulting bed file (`-f 500`); using 20 threads in blast search and cd-hit-est clustering (`-T 20`). 
 
-    (seqCapture) $ seqCapture intarget -t /path/to/raw_assemblies_dir -L 150 -p 80 -d 20 -T 20 -e 4 -f 500 
+    (seqCapture) $ seqCapture intarget -t UCE_probes.fa -t /path/to/raw_assemblies_dir -L 150 -p 80 -d 20 -T 20 -e 4 -f 500 
 
 
 **Output:**
@@ -33,6 +33,7 @@ In diretory "fasta", in-target assemblies in fasta format are available for each
     ......
     SampleN_targetedRegionAndFlanking.fasta
 
+The contigs in XXX_targetedRegionAndFlanking.fasta are simply named as "Contig1", "Contig2"... "ContigN". If you want to link these names back to those in the original target (UCE_probes.fa), you can go to this file "UCE_probes.fa_rename_compared.txt" which can be found in the same diretory where "UCE_probes.fa" is located. 
 
 In diretory "bed", a few different bed files are provided for each sample
 
@@ -57,5 +58,8 @@ In diretory "bed", a few different bed files are provided for each sample
 
 * "Sample1_allcontig.bed" defines start (basically 0) and end (basically the total length) of each contig. Not very useful for downstream analysis.
   
+
+
+
 
 
