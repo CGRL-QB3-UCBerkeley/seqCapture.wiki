@@ -39,7 +39,7 @@ Assembling each sample in "rep_samples_cleaned_reads_dir" and store raw assembli
     (seqCapture) $ seqCapture assemble -reads /path/to/rep_samples_cleaned_reads_dir/ -out raw_assemblies_dir -kmer 21,33,55,77,99,127 -np 10
 
 
-Output
+**Output:**
 
 In "raw_assemblies_dir" individual assemblies are stored:
 
