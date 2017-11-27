@@ -60,5 +60,5 @@ if -e = 1 or 2 or 4
 
 
 **Prepare input for the run:**
-1. A folder with raw assemblies for the representative samples. For how to choose representative samples, please refer to [Step 2: De novo assembly]https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/De-novo-assembly-population-genetics. 
+1. A folder with raw assemblies for the representative samples. For how to choose representative samples, please refer to [Step 2: De novo assembly](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/De-novo-assembly-population-genetics). 
 2. 
