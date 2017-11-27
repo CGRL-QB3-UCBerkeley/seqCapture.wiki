@@ -56,7 +56,6 @@ In diretory "bed", a few different bed files are provided for each sample
 * "Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies. Contigs and sites listed in this file can be removed in `snpcleaner` step;
 
 * "Sample1_allcontig.bed" defines start (basically 0) and end (basically the total length) of each contig. Not very useful for downstream analysis.
-
-*  
+  
 
 
