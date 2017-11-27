@@ -4,7 +4,7 @@ UCE targeted loci file usually contain short probes. For some loci only one prob
 
 **Prepare input for the run:**
 
-1. A folder with raw assemblies for the representative samples. For how to choose representative samples, please refer to [Step 2: De novo assembly](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/De-novo-assembly-population-genetics). 
+1. A folder with raw assemblies for each sample. 
 
 For example in this case we have all raw assemblies present in "raw_assemblies_dir":
 
