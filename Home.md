@@ -13,7 +13,7 @@
 
 Note that in the next update, GATK will not be used any more as realignment around indels is no longer available for GATK4.
 
-3. Install [Miniconda2](https://conda.io/miniconda.html). NOTE: the current version only supports Miniconda2 (Python2.7). If Miniconda3 (Python 3) is desired please contact the author.
+3. Install [Miniconda2](https://conda.io/miniconda.html). NOTE: the current version only supports Miniconda2 (Python2.7) but it is pretty easy to make a Miniconda3 (Python 3) compatible version. If that is what you need contact the author.
    
          $ bash Miniconda2-latest-xxxx-x86_64.sh
 
