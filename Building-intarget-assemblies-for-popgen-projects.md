@@ -18,7 +18,7 @@ Basic options:
 
 -t  FILE     Target sequence file in fasta format (.fasta or .fa)
 -a  DIR      A folder with all final assemlies generated 
-             by seqCap assemble 
+             by seqCapture assemble 
 -m  FLOAT    How much should you cluster the targets and 
              assemblies at the get go [0.98]
 -d  FLOAT    How much overlap is allowed between adjoining 
@@ -57,5 +57,5 @@ if -e = 1 or 2 or 4
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-
+**Prepare input for the run:**
 
