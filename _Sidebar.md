@@ -11,7 +11,7 @@
 
 - [Step 3: Finding in-target assemblies](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Building-intarget-contigs-phylogenetic-dataset)
 
-  - UCE
+  - [UCEs](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/UCE-phylo)
   - HyRAD
   - exon capture designed based on refernece genome 
   - exon capture designed based on transcriptome
