@@ -1,6 +1,6 @@
 **Introduction:**
 
-This step takes representative assemblies produced by `assemble`, compare each raw assembly against targeted loci, find contigs that best match the targeted loci and build one in-target assembly for each sample, and finally combine these in-target assemblies to choose the best representatives as the final (pseudo)reference genome for alignment, 
+This step takes representative assemblies produced by `assemble`, compare each raw assembly against targeted loci, find contigs that best match the targeted loci and build one in-target assembly for each sample, and finally combine these in-target assemblies to choose the best representatives as the final (pseudo)reference genome for alignment. 
 
 **Regarding targeted loci:**
 
