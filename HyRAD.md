@@ -1,11 +1,11 @@
 **Introduction:**
 
-For projects lacking a reference genome, the original RAD libraries that are used for in-house probe synthesis should be sequenced. Data from these libraries need to be analyzed using a RADseq data analytic pipeline. Mostly importantly, the clustered markers need to be rigorously filtered for redundancy. Only unique loci should be included in the targeted loci fasta file. 
+For projects lacking a reference genome, the original RAD libraries that are used for in-house probe synthesis should be sequenced. Data from these libraries need to be analyzed using a RADseq data analytic pipeline. Mostly importantly, the clustered markers need to be rigorously filtered for redundancy (e.g. using self-blast). Only unique loci should be included in the targeted loci fasta file. For this technique, do not worry about filtering too much. Do worry about filtering not enough. 
+
 
 **Prepare input for the run:**
 
-1. A folder with raw assemblies for the representative samples. For how to choose representative samples, please refer to [Step 2: De novo assembly](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/De-novo-assembly-population-genetics). 
-
+1. A folder with raw assemblies for each sample. 
 For example in this case we have all raw assemblies present in "raw_assemblies_dir":
 
     (seqCapture) $ ls raw_assemblies_dir/
@@ -33,7 +33,7 @@ In diretory "fasta", in-target assemblies in fasta format are available for each
     ......
     SampleN_targetedRegionAndFlanking.fasta
 
-The contigs in XXX_targetedRegionAndFlanking.fasta are simply named as "Contig1", "Contig2"... "ContigN". If you want to link these names back to those in the original target (UCE_probes.fa), you can go to this file "UCE_probes.fa_rename_compared.txt" which can be found in the same diretory where "UCE_probes.fa" is located. 
+The contigs in XXX_targetedRegionAndFlanking.fasta are simply named as "Contig1", "Contig2"... "ContigN". If you want to link these names back to those in the original target ("HyRAD_markers.fa"), you can go to this file "HyRAD_markers.fa_rename_compared.txt" which can be found in the same diretory where "HyRAD_markers.fa" is located. But, how the original targeted loci are named does not seem to be very important. 
 
 In diretory "bed", a few different bed files are provided for each sample
 
