@@ -14,11 +14,35 @@ For example in this case we have all raw assemblies present in "raw_assemblies_d
 2. Targeted loci in multi-fasta format. See Introduction for more details 
 
 
-Usage examples:
+**Usage examples:**
 
 Assuming random markers (UCE in this category `-e 4` ); In each individual raw assembly, eliminating any contigs shorter then 150bp (`-L 150`); only considering a match if a contig and a targeted locus shared at 80% sequencing similarity (`-p 80`); 20% overlap is allowed between adjoining assembled contigs mapping to the same target and if more than that, one of them (usually the shorted one) is trimmed off (`-d 20`); retaining 500bp+/- flanking regions around each targeted locus in the resulting bed file (`-f 500`); using 20 threads in blast search and cd-hit-est clustering (`-T 20`). 
 
     (seqCapture) $ seqCapture intarget -t /path/to/raw_assemblies_dir -L 150 -p 80 -d 20 -T 20 -e 4 -f 500 
 
+
+**Output:**
+
+A diretory named "In_target" is created in "raw_assemblies_dir". And under "In_target" two subdirectories are created: "bed" and "fasta"
+
+In diretory "fasta", in-target assemblies in fasta format are available for each sample: 
+
+    (seqCapture) $ ls fasta/
+    Sample1_targetedRegionAndFlanking.fasta
+    Sample2_targetedRegionAndFlanking.fasta
+    ......
+    SampleN_targetedRegionAndFlanking.fasta
+
+
+In diretory "bed", a few different bed files are provided for each sample
+
+    (seqCapture) $ ls bed/
+    Sample1_allcontig.bed
+    Sample1_flanking_ONLY.bed
+    Sample1_sites_to_remove.txt
+    Sample1_targeted_region_and_flanking.bed
+    Sample1_targeted_region.bed
+    Sample1_targetedRegionforExonCapEval.bed
+    [...files for other samples...]
 
 
