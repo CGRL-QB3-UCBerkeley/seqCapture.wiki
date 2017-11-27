@@ -45,13 +45,13 @@ In diretory "bed", a few different bed files are provided for each sample
     Sample1_targetedRegionforExonCapEval.bed
     [...files for other samples...]
 
-* "Sample1_targeted_region_and_flanking.bed" defines in targeted and flanking regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
+* "Sample1_targeted_region_and_flanking.bed" defines targeted and flanking regions (+-500bp around each target in the above usage example) in each assembled in-target contig; 
 
 * "Sample1_flanking_ONLY.bed" defines flanking regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
 
 * "Sample1_targeted_region.bed" defines flanking regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
 
-* "Sample1_targetedRegionforExonCapEval.bed" also defines in targeted and flanking regions like "Sample1_targeted_region_and_flanking.bed". However, it is not filtered.  This file should only be used for evaluating enrichment efficiency (later in `evaluation` step);
+* "Sample1_targetedRegionforExonCapEval.bed" also defines targeted and flanking regions like "Sample1_targeted_region_and_flanking.bed" does. However, it is not filtered.  This file should only be used for evaluating enrichment efficiency (later in `evaluation` step);
 
 * "Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies. Contigs and sites listed in this file can be removed in `snpcleaner` step;
 
