@@ -1,1 +1,24 @@
-test
+**Introduction:**
+
+UCE targeted loci file usually contain short probes. For some loci only one probe is used, and for others multiple probes are used. In some custom design, multiple, tiled, probes per locus could be quite common. In this case, multiple probes from the same locus must be merged first (using a light assembler such as CAP3). If probes from the same locus are not overlapped and therefore can not be merged, join them by Ns (suggest a long run of Ns). The ending product is that for each locus, only one probe is present. Also, when you run a self-blast for these UCE markers, each locus should only match to itself. If you find any probes matches other loci with a decent similarity (e.g. over 90%) then both loci should be eliminated from the targeted loci file. 
+
+**Prepare input for the run:**
+
+1. A folder with raw assemblies for the representative samples. For how to choose representative samples, please refer to [Step 2: De novo assembly](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/De-novo-assembly-population-genetics). 
+
+For example in this case we have all raw assemblies present in "raw_assemblies_dir":
+
+    (seqCapture) $ ls raw_assemblies_dir/
+     Sample1.fasta Sample2.fasta ....... SampleN.fasta
+
+2. Targeted loci in multi-fasta format. See Introduction for more details 
+
+
+Usage examples:
+
+Assuming random markers (UCE in this category `-e 4` ); In each individual raw assembly, eliminating any contigs shorter then 150bp (`-L 150`); only considering a match if a contig and a targeted locus shared at 80% sequencing similarity (`-p 80`); 20% overlap is allowed between adjoining assembled contigs mapping to the same target and if more than that, one of them (usually the shorted one) is trimmed off (`-d 20`); retaining 500bp+/- flanking regions around each targeted locus in the resulting bed file (`-f 500`); using 20 threads in blast search and cd-hit-est clustering (`-T 20`). 
+
+    (seqCapture) $ seqCapture intarget -t /path/to/raw_assemblies_dir -L 150 -p 80 -d 20 -T 20 -e 4 -f 500 
+
+
+
