@@ -8,6 +8,7 @@ One important assumption by this module is that each targeted locus is unique. T
 
 _**Again: making a non-redundant list of target loci will make your downstream processing of sequence capture data A LOT easier!**_
 
+***
 
 **Command and options:**
 
@@ -55,6 +56,7 @@ if -e = 3
 if -e = 1 or 2 or 4 
 -f  INT       +/- flanking bp you would like to add [100]  
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 
 
 **Prepare input for the run:**
