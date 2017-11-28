@@ -23,9 +23,9 @@ Assuming random markers (UCE in this category `-e 4` ); In each individual raw a
 
 **Output:**
 
-A diretory named "In_target" is created in "raw_assemblies_dir". And under "In_target" two subdirectories are created: "bed" and "fasta"
+A diretory named "In_target" is created in "raw_assemblies_dir". And under "In_target" two subdirectories are created: "bed/" and "fasta/"
 
-In diretory "fasta", in-target assemblies in fasta format are available for each sample: 
+In diretory "fasta/", in-target assemblies in fasta format are available for each sample: 
 
     (seqCapture) $ ls fasta/
     Sample1_targetedRegionAndFlanking.fasta
@@ -35,7 +35,7 @@ In diretory "fasta", in-target assemblies in fasta format are available for each
 
 The contigs in XXX_targetedRegionAndFlanking.fasta are simply named as "Contig1", "Contig2"... "ContigN". If you want to link these names back to those in the original target ("HyRAD_markers.fa"), you can go to this file "HyRAD_markers.fa_rename_compared.txt" which can be found in the same diretory where "HyRAD_markers.fa" is located. But, how the original targeted loci are named does not seem to be very important. 
 
-In diretory "bed", a few different bed files are provided for each sample
+In diretory "bed/", a few different bed files are provided for each sample
 
     (seqCapture) $ ls bed/
     Sample1_allcontig.bed
@@ -54,9 +54,11 @@ In diretory "bed", a few different bed files are provided for each sample
 
 * "Sample1_targetedRegionforExonCapEval.bed" also defines targeted and flanking regions like "Sample1_targeted_region_and_flanking.bed" does. However, it is not filtered.  This file should only be used for evaluating enrichment efficiency (later in `evaluation` step);
 
-* "Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies. Contigs and sites listed in this file can be removed in `snpcleaner` step;
+The following two files can be ignored by phylogenetic projects:
 
-* "Sample1_allcontig.bed" defines start (basically 0) and end (basically the total length) of each contig. Not very useful for downstream analysis. I probably will get rid of it in a later version.
+* "Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies;
+
+* "Sample1_allcontig.bed" defines start (basically 0) and end (basically the total length) of each contig. Not very useful for downstream analysis.
   
 
 
