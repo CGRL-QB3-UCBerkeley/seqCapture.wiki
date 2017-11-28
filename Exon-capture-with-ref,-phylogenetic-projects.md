@@ -8,17 +8,22 @@ One orthologous exon should be chose per gene per species. If multiple exons are
 
 For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in final targeted loci fasta file the sequences present should be looking like below:
 
->sp1_marker1
+\>sp1_marker1
 ATGCATGC......
->sp2_marker1
+
+\>sp2_marker1
 ATGCATCC......
->sp3_marker1
+
+\>sp3_marker1
 ATGCATTC......
->sp1_marker2
+
+\>sp1_marker2
 GCATTTGC......
->sp2_marker2
+
+\>sp2_marker2
 GCATAGGC......
->sp3_marker2
+
+\>sp3_marker2
 GCATTCGC......
 ............
 
