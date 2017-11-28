@@ -75,16 +75,19 @@ When phylogenetic depth among samples is very deep and the references sp1, sp2 a
 
 In the below demo I only show examples of using one of the species-specific reference, and in most cases, it is sufficient for searching targets from assembled contigs.
 
-2. OPTIONAL: a cds file. This fasta file contains coding sequences of each transcript and can be downloaded along with the reference genome. However some modifications must be made before use it as input.  Fist, you should only pick one longest cds per gene. Second the header needs to be modified as "**geneID1**_gs1_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**_gene1"). "gs1" means the gene begin at position 1. "geEndPos" means this cds ends by position at EndPos. Basically EndPos = length of the cds. For example:
+2. [OPTIONAL] a cds file: 
+
+This fasta file contains coding sequences of each gene and can be downloaded along with the reference genome. However some modifications must be made before using it as input.  First, you should only pick one longest cds per gene. Second the header of each sequence needs to be modified as "**geneID1**_gs1_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**_gene1"). "gs1" means the gene begin at position 1. "geEndPos" means this cds ends by position at EndPos. Basically EndPos = length of the cds. For example:
 
     (seqCapture) $ less sp1_cds.fa
 
-    \>geneID1_gs1_ge21
+    \>geneID5_gs1_ge21
     ATGGTGTGACCAGTCAGTAGC     
 
-This cds has a gene name of geneID1 (so matches "sp1_geneID1_gene1" in targeted loci file) and the coding frame begins at position 1 and ends by position 21. This cds file is only needed when you want to separate coding regions and flanking regions for alignment later at step "align"
+This cds has a gene name of geneID1 (so matches "sp1_geneID5_gene1" in targeted loci file) and the coding frame begins at position 1 and ends by position 21 (this example cds has 21 nt). This cds file is only needed when you want to separate coding regions and flanking regions for alignment later at step `align`
 
 3. A folder ("raw_assemblies_dir") with raw assemblies for each sample:
+These raw assemblies are create by previous step `assemble`.
 
     (seqCapture) $ ls raw_assemblies_dir/
     Sample1.fasta Sample2.fasta ....... SampleN.fasta
