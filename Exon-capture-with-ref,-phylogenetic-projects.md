@@ -6,17 +6,23 @@ Exon captures can be designed using an pre-existing reference. For phylogenetic 
 
 One orthologous exon should be chose per gene per species. If multiple exons are chosen per gene, they must be joined by Ns (e.g. 39Ns). However it is really unnecessary to pick more than one exon per gene. The key is to use as many independent markers as possible. 
 
-In final targeted loci fasta file, the sequences present should be looking like this:
->
+For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in final targeted loci fasta file the sequences present should be looking like below:
 
+>sp1_marker1
+ATGCATGC......
+>sp2_marker1
+ATGCATCC......
+>sp3_marker1
+ATGCATTC......
+>sp1_marker2
+GCATTTGC......
+>sp2_marker2
+GCATAGGC......
+>sp3_marker2
+GCATTCGC......
+............
 
-
-
-For more details about probe design please refer to another workflow describe here. 
-
-
-RAD libraries that are used for in-house probe synthesis should be sequenced. Data from these libraries need to be analyzed using a RADseq data analytic pipeline. Mostly importantly, the clustered markers need to be rigorously filtered for redundancy (e.g. using self-blast). Only unique loci should be included in the targeted loci fasta file. For this technique, do not worry about filtering too much. Do worry about filtering not enough. 
-
+In the above example, sp1_marker1, sp2_marker1 and sp3_marker1 are orthologous to each other; sp1_marker2, sp2_marker2 and sp3_marker2 are orthologous to each other, and so forth. Note that orthologous exonic markers from different species (e.g. sp1_marker1, sp2_marker1 and sp3_marker1) should have the exactly same length. If, their length differs by codon indels then Ns should be filled in.  
 
 **Prepare input for the run:**
 
@@ -26,7 +32,8 @@ For example in this case we have all raw assemblies present in "raw_assemblies_d
     (seqCapture) $ ls raw_assemblies_dir/
      Sample1.fasta Sample2.fasta ....... SampleN.fasta
 
-2. Targeted loci in multi-fasta format (for example "HyRAD_markers.fa"). See Introduction for more details 
+2. If 
+2. Targeted loci in multi-fasta format (for example "sp1.fa"). 
 
 
 **Usage examples:**
