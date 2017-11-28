@@ -96,7 +96,9 @@ These raw assemblies are create by previous step `assemble`.
 
 **Usage examples:**
 
-Using sp1_ref.fa as a targeted loci reference file (`-t sp1_ref.fa`); assuming individual cds markers ( `-e 2` ); In each individual raw assembly, eliminating any contigs shorter then 150bp (`-L 150`); only considering a match if a contig and a targeted locus shared at 80% sequencing similarity (`-p 75`); retaining 500bp+/- flanking regions around each targeted locus (`-f 500`); using 20 threads in blast search and cd-hit-est clustering (`-T 20`). 
+Treat these markers as "random" markers and identification of coding and non-coding is not necessary: 
+
+In this case these markers can just be treated as any random genomic markers. In the below example: Using sp1_ref.fa as a targeted loci reference file (`-t sp1_ref.fa`); assuming random markers ( `-e 4` ); In each individual raw assembly, eliminating any contigs shorter then 150bp (`-L 150`); only considering a match if a contig and a targeted locus shared at 80% sequencing similarity (`-p 75`); retaining 500bp+/- flanking regions around each targeted locus (`-f 500`); using 20 threads in blast search and cd-hit-est clustering (`-T 20`). 
 
     (seqCapture) $ seqCapture intarget -t sp1_ref.fa -t /path/to/raw_assemblies_dir -L 150 -p 75 -d 20  -e 4 -f 500 
 
