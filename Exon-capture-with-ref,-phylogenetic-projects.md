@@ -6,7 +6,7 @@ Exon captures can be designed using an pre-existing reference. For phylogenetic 
 
 One orthologous exon should be chose per gene per species. If multiple exons are chosen per gene, they must be joined by Ns (e.g. 39Ns). However it is really unnecessary to pick more than one exon per gene. The key is to use as many independent markers as possible. 
 
-For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in final targeted loci fasta file the sequences present should be looking like below:
+For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in combined targeted loci fasta file the sequences present should be looking like below:
 
 \>sp1_marker1
 ATGCATGC......
@@ -29,6 +29,29 @@ GCATTCGC......
 ............
 
 In the above example, sp1_marker1, sp2_marker1 and sp3_marker1 are orthologous to each other; sp1_marker2, sp2_marker2 and sp3_marker2 are orthologous to each other, and so forth. Note that orthologous exonic markers from different species (e.g. sp1_marker1, sp2_marker1 and sp3_marker1) should have the exactly same length. If, their length differs by codon indels then Ns should be filled in.  
+
+From this combined targeted loci, a species-specific targeted loci fasta file should be created:
+
+    (seqCapture) $ less sp1_ref.fa
+
+    \>sp1_marker1
+     ATGCATGC......
+
+    \>sp1_marker2
+     GCATTTGC......
+
+    ......
+
+
+    (seqCapture) $ less sp2_ref.fa
+
+    \>sp2_marker1
+    ATGCATCC......
+
+    \>sp2_marker2
+    GCATAGGC......
+
+    ......
 
 **Prepare input for the run:**
 
