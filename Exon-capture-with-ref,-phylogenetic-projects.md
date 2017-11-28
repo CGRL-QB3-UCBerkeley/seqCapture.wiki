@@ -141,9 +141,12 @@ In diretory "bed/", a few different bed files are provided for each sample
 
 * "Sample1_targetedRegionforExonCapEval.bed" also defines targeted and flanking regions like "Sample1_targeted_region_and_flanking.bed" does. However, it is not filtered.  This file should only be used for evaluating enrichment efficiency (later in `evaluation` step);
 
-* "Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies. Ignore this file for phylogenetic projects
+The two files below can be ignored by phylogenetic projects: 
+
+* "Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies.
 
 * "Sample1_allcontig.bed" defines start (basically 0) and end (basically the total length) of each contig. 
+  
 
 ***
 
@@ -191,7 +194,9 @@ In diretory "bed/", a few different bed files are provided for each sample
 
 * "Sample1_targetedRegionforExonCapEval.bed" also defines coding and flanking regions like "Sample1_coding_and_flanking.bed" does. However, it is not filtered.  This file should only be used for evaluating enrichment efficiency (later in `evaluation` step);
 
-* "Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies. You can ignore this file for phylogenetic projects.
+The two files below can be ignored by phylogenetic projects: 
+
+* "Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies.
 
 * "Sample1_allcontig.bed" defines start (basically 0) and end (basically the total length) of each contig. 
   
