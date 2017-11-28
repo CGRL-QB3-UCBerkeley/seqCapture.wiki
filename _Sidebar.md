@@ -13,7 +13,7 @@
 
   - [UCEs](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/UCE-phylogenetic-projects)
   - [HyRAD](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/HyRAD)
-  - [exon capture designed based on a pre-existing refernece genome (e.g. from refseq, Ensembl etc)](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Exon-capture-with-ref,-phylogenetic-projects)
+  - [Exon capture designed based on a pre-existing refernece genome (e.g. from refseq, Ensembl etc)](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Exon-capture-with-ref,-phylogenetic-projects)
   - exon capture designed based on transcriptome
 
 Step 4: Reconstructing contigs
