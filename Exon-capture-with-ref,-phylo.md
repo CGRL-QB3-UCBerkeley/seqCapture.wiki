@@ -1,11 +1,14 @@
 **Introduction:**
 
 **Probe design:**
-Exon captures can be designed using an pre-existing reference. For phylogenetic projects, however, it is generally believed that probes should be designed based on ortholgous exons from multiple species. Species chosen should be representative to the phylogenetics tree of interest (e.g. representative species from major clades). For projects targeting on a shallow phylogenetic breath (e.g. <2% in sequence divergence), few or even one species could be sufficient as a reference for probe design. Because the reference genomes are companioned with a gff/gtf, selection of exons for each gene can be a relatively easy task. 
+
+Exon captures can be designed using an pre-existing reference. For phylogenetic projects, however, it is generally believed that probes should be designed based on ortholgous exons from multiple species. Species chosen should be representative to the phylogenetics tree of interest (e.g. representative species from major clades). For projects targeting on a shallow phylogenetic breath (e.g. <2% in sequence divergence), few or even one species could be sufficient as a reference for probe design. Because the reference genomes are companioned with gff/gtf, selection of exons for each gene can be a relatively easy task (though filtering is never easy). 
 
 One orthologous exon should be chose per gene per species. If multiple exons are chosen per gene, they must be joined by Ns (e.g. 39Ns). However it is really unnecessary to pick more than one exon per gene. The key is to use as many independent markers as possible. 
 
 In final targeted loci fasta file, the sequences present should be looking like this:
+>
+
 
 
 
