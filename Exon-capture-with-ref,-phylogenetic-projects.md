@@ -4,42 +4,42 @@
 
 Exon captures can be designed using an pre-existing reference. For phylogenetic projects, however, it is generally believed that probes should be designed based on ortholgous exons from multiple species. Species chosen should be representative to the phylogenetics tree of interest (e.g. representative species from major clades). For projects targeting on a shallow phylogenetic breath (e.g. <2% in sequence divergence), few or even one species could be sufficient as a reference for probe design. Because the reference genomes are companioned with gff/gtf, selection of exons for each gene can be a relatively easy task (though filtering is never easy). 
 
-One orthologous exon should be chose per gene per species. If multiple exons are chosen per gene, they must be joined by Ns (e.g. 39Ns). However it is really unnecessary to pick more than one exon per gene. The key is to use as many independent markers as possible. 
+One orthologous exon should be chose per gene per species. If multiple exons are chosen per gene, they must be joined by Ns (e.g. 39Ns). **However it is really unnecessary to pick more than one exon per gene. The key is to use as many independent markers as possible.**
 
-For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in combined targeted loci fasta file the sequences present should be looking like below:
+For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in combined targeted loci fasta file the sequences present should be looking like something like below:
 
     (seqCapture) $ less combined_ref.fa
 
-    \>sp1_marker1
+    \>sp1_geneID1_gene1
     ATGCATGC......
 
-    \>sp2_marker1
+    \>sp2_geneID1_gene1
     ATGCATCC......
 
-    \>sp3_marker1
+    \>sp3_geneID1_gene1
     ATGCATTC......
 
-    \>sp1_marker2
+    \>sp1_geneID2_gene2
     GCANNNGC......
 
-    \>sp2_marker2
+    \>sp2_geneID2_gene2
     GCATAGGC......
 
-    \>sp3_marker2
+    \>sp3_geneID2_gene2
     GCATTCGC......
 
     ............
 
-In the above example, sp1_marker1, sp2_marker1 and sp3_marker1 are orthologous to each other; sp1_marker2, sp2_marker2 and sp3_marker2 are orthologous to each other, and so forth. Note that orthologous exonic markers from different species (e.g. sp1_marker1, sp2_marker1 and sp3_marker1) should have the exactly same length. If, their length differs by codon indels then Ns should be filled in.  
+Note that the headers of each marker must follow the naming scheme specified above as "CHAR1_CHAR2_CHAR3", where CHAR1 can be species name or contig name, CHAR2 must be a gene ID such as Ensembl Gene ID (e.g. ENSG00000010404), and CHAR3 can be gene name or others. In the above example, sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1 are orthologous to each other; sp1_geneID2_gene2, sp1_geneID2_gene2 and sp1_geneID2_gene2 are orthologous to each other, and so forth. **If markers are orthologous to each other, the middle gene ID must be the same.** Furthermore, orthologous exonic markers from different species (e.g. sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1) should have the exactly same length. If, their length differs by codon indels then Ns should be filled in.  
 
-From this combined targeted loci, a species-specific targeted loci fasta file should be created:
+From this combined targeted loci, a species-specific targeted loci fasta file can be created:
 
     (seqCapture) $ less sp1_ref.fa
 
-    \>sp1_marker1
+    \>sp1_geneID1_gene1
      ATGCATGC......
 
-    \>sp1_marker2
+    \>sp1_geneID2_gene2
      GCATTTGC......
 
     ......
@@ -47,10 +47,10 @@ From this combined targeted loci, a species-specific targeted loci fasta file sh
 
     (seqCapture) $ less sp2_ref.fa
 
-    \>sp2_marker1
+    \>sp2_geneID1_gene1
     ATGCATCC......
 
-    \>sp2_marker2
+    \>sp2_geneID2_gene2
     GCATAGGC......
 
     ......
@@ -59,14 +59,14 @@ From this combined targeted loci, a species-specific targeted loci fasta file sh
 
 1. Targeted loci in multi-fasta format:
 
-There can be various ways of making a targeted loci reference file. Overall, I suggest use one of the species-specific targeted loci refernece (sp1_ref.fa, sp2_ref.fa OR sp3_ref.fa) for all samples to simplify this process.  Alternatively you can combine markers (e.g. pick the orthologous copy of each exon containing least amount of missing data) from these species-specific reference to make a custom reference like below:
+There can be various ways of making a targeted loci reference file. Overall, I suggest use one of the species-specific targeted loci refernece (sp1_ref.fa, sp2_ref.fa OR sp3_ref.fa) for all samples to simplify this process.  Alternatively you can combine markers (e.g. pick the orthologous copy of each exon containing least amount of missing data) from these species-specific reference to make a mixed reference like below:
 
     (seqCapture) $ less final_ref.fa
 
-    \>sp1_marker1
+    \>sp1_geneID1_gene1
     ATGCATGC......
 
-    \>sp2_marker2
+    \>sp2_geneID2_gene2
     GCATAGGC......
 
     ......
@@ -75,8 +75,17 @@ When phylogenetic depth among samples is very deep and the references sp1, sp2 a
 
 In the below demo I only show examples of using one of the species-specific reference, and in most cases, it is sufficient for searching targets from assembled contigs.
 
-2. A folder ("raw_assemblies_dir") with raw assemblies for each sample:
-.
+2. OPTIONAL: a cds file. This fasta file contains coding sequences of each transcript and can be downloaded along with the reference genome. However some modifications must be made before use it as input.  Fist, you should only pick one longest cds per gene. Second the header needs to be modified as "**geneID1**_gs1_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**_gene1"). "gs1" means the gene begin at position 1. "geEndPos" means this cds ends by position at EndPos. Basically EndPos = length of the cds. For example:
+
+    (seqCapture) $ less sp1_cds.fa
+
+    \>geneID1_gs1_ge21
+    ATGGTGTGACCAGTCAGTAGC     
+
+This cds has a gene name of geneID1 (so matches "sp1_geneID1_gene1" in targeted loci file) and the coding frame begins at position 1 and ends by position 21. This cds file is only needed when you want to separate coding regions and flanking regions for alignment later at step "align"
+
+3. A folder ("raw_assemblies_dir") with raw assemblies for each sample:
+
     (seqCapture) $ ls raw_assemblies_dir/
     Sample1.fasta Sample2.fasta ....... SampleN.fasta
 
