@@ -57,21 +57,35 @@ From this combined targeted loci, a species-specific targeted loci fasta file sh
 
 **Prepare input for the run:**
 
-1. A folder with raw assemblies for each sample. 
-For example in this case we have all raw assemblies present in "raw_assemblies_dir":
+1. Targeted loci in multi-fasta format:
+
+There can be various ways of making a targeted loci reference file. Overall, I suggest use one of the species-specific targeted loci refernece (sp1_ref.fa, sp2_ref.fa OR sp3_ref.fa) for all samples to simplify this process.  Alternatively you can combine markers (e.g. pick the orthologous copy of each exon containing least amount of missing data) from these species-specific reference to make a custom reference like below:
+
+    (seqCapture) $ less final_ref.fa
+
+    \>sp1_marker1
+    ATGCATGC......
+
+    \>sp2_marker2
+    GCATAGGC......
+
+    ......
+
+When phylogenetic depth among samples is very deep and the references sp1, sp2 and sp3 representing three distinctly distant clades, then you way wish to use different reference targeted loci reference for different groups of samples. For example, sp1 is derived from clade1 and can be used as a refernece for the rest samples in clade1. You can run this step for each groups respectively and then combine output files afterwards. 
+
+In the below demo I only show examples of using one of the species-specific reference, and in most cases, it is sufficient for searching targets from assembled contigs.
+
+2. A folder ("raw_assemblies_dir") with raw assemblies for each sample:
 
     (seqCapture) $ ls raw_assemblies_dir/
      Sample1.fasta Sample2.fasta ....... SampleN.fasta
 
-2. If 
-2. Targeted loci in multi-fasta format (for example "sp1.fa"). 
-
 
 **Usage examples:**
 
-Assuming random markers (UCE in this category `-e 4` ); In each individual raw assembly, eliminating any contigs shorter then 150bp (`-L 150`); only considering a match if a contig and a targeted locus shared at 80% sequencing similarity (`-p 80`); 20% overlap is allowed between adjoining assembled contigs mapping to the same target and if more than that, one of them (usually the shorted one) is trimmed off (`-d 20`); retaining 500bp+/- flanking regions around each targeted locus in the resulting bed file (`-f 500`); using 20 threads in blast search and cd-hit-est clustering (`-T 20`). 
+Using sp1_ref.fa as a targeted loci reference file (`-t sp1_ref.fa`); assuming individual cds markers ( `-e 2` ); In each individual raw assembly, eliminating any contigs shorter then 150bp (`-L 150`); only considering a match if a contig and a targeted locus shared at 80% sequencing similarity (`-p 75`); retaining 500bp+/- flanking regions around each targeted locus (`-f 500`); using 20 threads in blast search and cd-hit-est clustering (`-T 20`). 
 
-    (seqCapture) $ seqCapture intarget -t HyRAD_markers.fa -t /path/to/raw_assemblies_dir -L 150 -p 80 -d 20 -T 20 -e 4 -f 500 
+    (seqCapture) $ seqCapture intarget -t sp1_ref.fa -t /path/to/raw_assemblies_dir -L 150 -p 75 -d 20  -e 4 -f 500 
 
 
 **Output:**
