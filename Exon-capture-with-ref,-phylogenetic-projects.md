@@ -76,9 +76,9 @@ When phylogenetic depth among samples is very deep and the references sp1, sp2 a
 In the below demo I only show examples of using one of the species-specific reference, and in most cases, it is sufficient for searching targets from assembled contigs.
 
 2. A folder ("raw_assemblies_dir") with raw assemblies for each sample:
-
-     (seqCapture) $ ls raw_assemblies_dir/
-     Sample1.fasta Sample2.fasta ....... SampleN.fasta
+.
+    (seqCapture) $ ls raw_assemblies_dir/
+    Sample1.fasta Sample2.fasta ....... SampleN.fasta
 
 
 **Usage examples:**
