@@ -77,7 +77,7 @@ In the below demo I only show examples of using one of the species-specific refe
 
 2. A folder ("raw_assemblies_dir") with raw assemblies for each sample:
 
-    (seqCapture) $ ls raw_assemblies_dir/
+     (seqCapture) $ ls raw_assemblies_dir/
      Sample1.fasta Sample2.fasta ....... SampleN.fasta
 
 
