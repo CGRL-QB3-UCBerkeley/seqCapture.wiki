@@ -96,7 +96,8 @@ These raw assemblies are create by previous step `assemble`.
     Sample1.fasta Sample2.fasta ....... SampleN.fasta
 
 
-**OPTION 1: we treat these markers as "random" markers and identification of coding and non-coding is not necessary: **
+**OPTION 1: we treat these markers as "random" markers and identification of coding and non-coding is not necessary:**
+
 
 **Usage examples:**
 
@@ -144,7 +145,8 @@ In diretory "bed/", a few different bed files are provided for each sample
 
 ***
 
-**OPTION 2: we treat these markers as coding and identification of coding and non-coding is desired: **
+**OPTION 2: we treat these markers as coding and identification of coding and non-coding is desired:**
+
 
 **Usage examples:**
 
