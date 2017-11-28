@@ -79,7 +79,7 @@ In the below demo I only show examples of using one of the species-specific refe
 
 2. [OPTIONAL] If you are willing to define coding regions from each assembled contig, a cds or a cdna or mrna fasta sequence file is needed: 
 
-Cds file contains coding sequences of each gene and can be downloaded along with the reference genome. However some modifications must be made before using it as input.  First, you should only pick one longest cds per gene. Second the header of each sequence needs to be modified as "**geneID1**_gs1_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**_gene1"). "gs1" means the gene begin at position 1. "geEndPos" means this cds ends by position at EndPos. Basically EndPos = length of the cds. For example:
+Cds file contains coding sequences of each gene and can be downloaded along with the reference genome. However some modifications must be made before using it as input.  First, you should only pick one longest cds per gene. Second the header of each sequence needs to be modified as "**geneID1**\_gs1_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**\_gene1"). "gs1" means the gene begin at position 1. "geEndPos" means this cds ends by position at EndPos. Basically EndPos = length of the cds. For example:
 
     (seqCapture) $ less sp1_cds.fa
 
