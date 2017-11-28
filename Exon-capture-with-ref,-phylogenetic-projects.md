@@ -84,9 +84,10 @@ This fasta file contains coding sequences of each gene and can be downloaded alo
     \>geneID5_gs1_ge21
     ATGGTGTGACCAGTCAGTAGC     
 
-This cds has a gene name of geneID1 (so matches "sp1_geneID5_gene1" in targeted loci file) and the coding frame begins at position 1 and ends by position 21 (this example cds has 21 nt). This cds file is only needed when you want to separate coding regions and flanking regions for alignment later at step `align`
+This cds has a gene name of geneID1 (so matches "sp1_geneID5_gene1" in targeted loci file) and the coding frame begins at position 1 and ends by position 21 (this example cds has 21 nt). This cds file is only needed when you want to separate coding regions and flanking regions for building contigs and alignment at next steps
 
 3. A folder ("raw_assemblies_dir") with raw assemblies for each sample:
+
 These raw assemblies are create by previous step `assemble`.
 
     (seqCapture) $ ls raw_assemblies_dir/
