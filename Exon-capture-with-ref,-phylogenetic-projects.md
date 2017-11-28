@@ -77,9 +77,9 @@ When phylogenetic depth among samples is very deep and the references sp1, sp2 a
 
 In the below demo I only show examples of using one of the species-specific reference, and in most cases, it is sufficient for searching targets from assembled contigs.
 
-2. [OPTIONAL] a cds file: 
+2. [OPTIONAL] If you are willing to define coding regions from each assembled contig, a cds or a cdna or mrna fasta sequence file is needed: 
 
-This fasta file contains coding sequences of each gene and can be downloaded along with the reference genome. However some modifications must be made before using it as input.  First, you should only pick one longest cds per gene. Second the header of each sequence needs to be modified as "**geneID1**_gs1_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**_gene1"). "gs1" means the gene begin at position 1. "geEndPos" means this cds ends by position at EndPos. Basically EndPos = length of the cds. For example:
+Cds file contains coding sequences of each gene and can be downloaded along with the reference genome. However some modifications must be made before using it as input.  First, you should only pick one longest cds per gene. Second the header of each sequence needs to be modified as "**geneID1**_gs1_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**_gene1"). "gs1" means the gene begin at position 1. "geEndPos" means this cds ends by position at EndPos. Basically EndPos = length of the cds. For example:
 
     (seqCapture) $ less sp1_cds.fa
 
@@ -87,6 +87,8 @@ This fasta file contains coding sequences of each gene and can be downloaded alo
     ATGGTGTGACCAGTCAGTAGC     
 
 This cds has a gene name of geneID5 (so it can matche "sp1_geneID5_gene1" in targeted loci file) and the coding sequence begins at position 1 and ends by position 21 (this example cds has 21 nt). This cds file is only needed when you want to separate coding regions and flanking regions for building contigs and alignment at next steps
+
+Sequences in mRNA or cDNA fasta file may contains UTRs. The modifications that have to be made are similar to described above. The difference is that the "gs" and "ge" may no longer be "1" and "length of the sequence" for each transcript, respectively, becasue of the presence of 5' and 3' UTRs. Therefore you will have to define gs and ge for each mRNA or cDNA sequence and add them to their headers as "geneID1_gsStartPos_geEndPos".
 
 3. A folder ("raw_assemblies_dir") with raw assemblies for each sample:
 
