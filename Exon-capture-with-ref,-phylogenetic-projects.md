@@ -10,14 +10,19 @@ For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in f
 
 \>sp1_marker1
 ATGCATGC......
+
 \>sp2_marker1
 ATGCATCC......
+
 \>sp3_marker1
 ATGCATTC......
+
 \>sp1_marker2
 GCATTTGC......
+
 \>sp2_marker2
 GCATAGGC......
+
 \>sp3_marker2
 GCATTCGC......
 
