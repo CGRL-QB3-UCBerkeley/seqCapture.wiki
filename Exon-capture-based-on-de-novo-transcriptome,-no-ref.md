@@ -2,9 +2,10 @@ Introduction:
 
 Probe design:
 
-Exon captures can be designed using an pre-existing reference. For phylogenetic projects, however, it is generally believed that probes should be designed based on ortholgous exons from multiple species. Species chosen should be representative to the phylogenetics tree of interest (e.g. representative species from major clades). For projects targeting on a shallow phylogenetic breath (e.g. <2% in sequence divergence), few or even one species could be sufficient as a reference for probe design. Because the reference genomes are companioned with gff/gtf, selection of exons for each gene can be a relatively easy task (though filtering is never easy).
+Exon captures can be designed based on transcriptome (Bi et al. 2012). We suggest to sequence transcriptomes derived from species that are representative to the phylogenetics tree of interest (e.g. representative species from major clades of the tree).  For projects targeting on a shallow phylogenetic breath (e.g. <2% in sequence divergence), few or even one species may be sufficient as a reference for probe design.  
 
-One orthologous exon should be chose per gene per species. If multiple exons are chosen per gene, they must be joined by Ns (e.g. 39Ns). However it is really unnecessary to pick more than one exon per gene. The key is to use as many independent markers as possible.
+The transcriptomes need to be assembled and annotated. Note that for phylogenetic projects, obtaining the best quality cDNA libraries, assemblies and annotations is certainly desired, but not crucial. You probably don't need 10K markers for any projects. A few thousands to start is sufficient. The pipelines for probe design based on multi-species transcriptomes are described here. 
+
 
 For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in combined targeted loci fasta file the sequences present should be looking like something like below:
 
