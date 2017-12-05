@@ -1,6 +1,6 @@
-Introduction:
+**Introduction:**
 
-Probe design:
+**Probe design:**
 
 Without any reference resources, exon captures can be designed using annotated transcriptome assemblies (Bi et al. 2012). We suggest to use transcriptomes derived from species that are representative to the phylogenetics tree of interest (e.g. representative species from major clades of the tree) for probe design.  For projects aiming at solving shallow phylogenetic breath (e.g. <2% in sequence divergence among major species), few or even one species may be sufficient to serve as a reference for probe design. 
 
@@ -31,7 +31,8 @@ GCATAGGC......
 GCATTCGC......
 
 ............
-Note that the headers of each marker must follow the naming scheme specified above as "CHAR1_CHAR2_CHAR3", where CHAR1 can be species name or contig name, CHAR2 must be a gene ID such as Ensembl Gene ID (e.g. ENSG00000010404), and CHAR3 can be gene name or others. In the above example, sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1 are orthologous to each other; sp1_geneID2_gene2, sp1_geneID2_gene2 and sp1_geneID2_gene2 are orthologous to each other, and so forth. If markers are orthologous to each other, the middle gene ID must be the same. CHAR1 and CHAR3 can be anything. Furthermore, orthologous exonic markers from different species (e.g. sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1) should have the exactly same length. If, their length differs by codon indels then Ns should be filled in.
+
+Note that the headers of each marker must follow the naming scheme specified above as "CHAR1_CHAR2_CHAR3", where CHAR1 can be species name or contig name, CHAR2 must be a gene ID such as Ensembl Gene ID (e.g. ENSG00000010404), and CHAR3 can be gene name or others. In the above example, sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1 are orthologous to each other; sp1_geneID2_gene2, sp1_geneID2_gene2 and sp1_geneID2_gene2 are orthologous to each other, and so forth. If markers are orthologous to each other, the middle gene ID must be the same. CHAR1 and CHAR3 can be anything. Furthermore, orthologous markers from different species (e.g. sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1) should have the exactly same length. If, their length differs by codon indels then Ns should be filled in.
 
 From these combined targeted loci, a species-specific targeted loci fasta file can be created:
 
@@ -45,7 +46,6 @@ From these combined targeted loci, a species-specific targeted loci fasta file c
 
 ......
 
-
 (seqCapture) $ less sp2_ref.fa
 
 \>sp2_geneID1_gene1
@@ -55,10 +55,11 @@ ATGCATCC......
 GCATAGGC......
 
 ......
-Prepare input for the run:
 
-Targeted loci in multi-fasta format:
-There are various ways of making a targeted loci reference file. Overall, I suggest use one of the species-specific targeted loci refernece (sp1_ref.fa, sp2_ref.fa OR sp3_ref.fa) for all samples to simplify this process. Alternatively you can combine markers (e.g. pick the orthologous copy of each exon containing least amount of missing data) from these species-specific reference to make a mixed reference like below:
+**Prepare input for the run:**
+
+1. Targeted loci in multi-fasta format:
+There are various ways of making a targeted loci reference file. Overall, I suggest use one of the species-specific targeted loci refernece (sp1_ref.fa, sp2_ref.fa **OR** sp3_ref.fa) for all samples to simplify this process. Alternatively you can combine markers (e.g. pick the orthologous copy of each target containing least amount of missing data) from these species-specific reference to make a mixed reference like below:
 
 (seqCapture) $ less final_ref.fa
 
@@ -69,7 +70,8 @@ ATGCATGC......
 GCATAGGC......
 
 ......
-When phylogenetic depth among samples is very deep and the references sp1, sp2 and sp3 representing three distinctly distant clades, then you way wish to use different reference targeted loci reference for different groups of samples. For example, sp1 is derived from clade1 and can be used as a refernece for the rest samples in clade1. You can run this step for each groups respectively and then combine output files afterwards.
+
+When phylogenetic distance across clades/groups/samples is very deep and the references sp1, sp2 and sp3 representing three distinctly distant clades, then you way wish to use different reference for different groups of samples. For example, sp1 is derived from clade1 and can be used as a refernece for the rest samples in clade1. You can run this step for each groups respectively and then combine output files afterwards.
 
 **Note: no matter which reference to use, there must be only one copy of each exon in this reference. **
 
