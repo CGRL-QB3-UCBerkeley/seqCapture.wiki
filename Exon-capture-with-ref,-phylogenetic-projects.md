@@ -71,7 +71,7 @@ There are various ways of making a targeted loci reference file. **Overall, I su
 
     ......
 
-When phylogenetic breath is very broad and the references sp1, sp2 and sp3 representing three distinctly distant clades, then you way wish to use different reference targeted loci reference for different groups of samples. For example, sp1 is derived from clade1 and can be used as a refernece for the rest samples in clade1. You can run this step for each groups respectively and then combine output files afterwards. 
+When phylogenetic breath is very broad and the references sp1, sp2 and sp3 representing three distinctly distant clades, then you way wish to use different reference for different groups of samples. For example, sp1 is derived from clade1 and can be used as a refernece for the rest samples in clade1. You can run this step for each groups respectively and then combine output files afterwards. 
 
 **Note: no matter which reference to use, there must be only one copy of each exon in this reference. **
 
