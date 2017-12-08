@@ -8,7 +8,7 @@ The sequenced transcriptomes should be firstly assembled and annotated. Note tha
 
 You may use individual exons or just use part of the transcript as markers for probe design. For most of the species, a closely related reference is lacking. In this case, identification of exon-exon boundaries within each transcript is challenging.  For simplicity, I usually suggest use transcript as markers in which case exon-exon boundaries are unknown. Our pipelines will sort this out at `intarget` step to identify targeted exonic regions and their flanking sequences, respectively. 
 
-For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in combined targeted loci fasta file the sequences present should be looking like something like below:
+For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in combined targeted loci fasta file the sequences should be looking like an example below:
 
     (seqCapture) $ less combined_ref.fa
 
