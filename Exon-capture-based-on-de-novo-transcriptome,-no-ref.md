@@ -79,6 +79,7 @@ When phylogenetic distance across clades/groups/samples is very deep and the ref
 In the below demo I only show examples of using one of the species-specific reference, and in most cases, it is sufficient for searching targets from assembled contigs.
 
 2. [OPTIONAL] If you are willing to define coding regions from each assembled contig, an annotated cds or a cdna or mrna fasta sequence file is needed (below using annotated cDNA file as an example):
+
 Annotated cDNA file contains one transcript per gene. However some modifications must be made before using it as input. First, you should only pick one longest transcript per gene. Second the header of each sequence needs to be modified as "geneID1 gsStartPos_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**_gene1"). "gsStartPos" means the gene begin at position StartPos. "geEndPos" means this cds ends by position at EndPos. For example:
 
     (seqCapture) $ less sp1_cdna.fa
@@ -89,6 +90,7 @@ Annotated cDNA file contains one transcript per gene. However some modifications
 This cdna has a gene name of geneID5 (so it can match "sp1_geneID5_gene1" in targeted loci file) and the coding sequence begins at position 51 and ends by position 1235 (this example cds has 1235-51+1 nt). Note: Because cDNA may contain 5' and 3' UTRs, therefore 1-51 could belong to 5' UTR and >1235 could belong to 3' UTR. It all depends on the quality of the annotation.  
 
 3. A folder ("raw_assemblies_dir") with raw assemblies for each sample:
+
 These raw assemblies are create by previous step assemble.
 
     (seqCapture) $ ls raw_assemblies_dir/
