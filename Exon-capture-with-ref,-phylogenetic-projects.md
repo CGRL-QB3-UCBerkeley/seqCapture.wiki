@@ -6,7 +6,7 @@ Exon captures can be designed using an pre-existing reference. For phylogenetic 
 
 One orthologous exon should be chose per gene per species. If multiple exons are chosen per gene, they must be joined by Ns (e.g. 39Ns). **However it is really unnecessary to pick more than one exon per gene. The key is to use as many independent markers as possible.**
 
-For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in combined targeted loci fasta file the sequences present should be looking like something like below:
+For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in combined targeted loci fasta file the sequences should be looking like the example below:
 
     (seqCapture) $ less combined_ref.fa
 
