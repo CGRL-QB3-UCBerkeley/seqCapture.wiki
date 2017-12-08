@@ -61,15 +61,15 @@ From these combined targeted loci, a species-specific targeted loci fasta file c
 1. Targeted loci in multi-fasta format:
 There are various ways of making a targeted loci reference file. Overall, I suggest use one of the species-specific targeted loci refernece (sp1_ref.fa, sp2_ref.fa **OR** sp3_ref.fa) for all samples to simplify this process. Alternatively you can combine markers (e.g. pick the orthologous copy of each target containing least amount of missing data) from these species-specific reference to make a mixed reference like below:
 
-(seqCapture) $ less final_ref.fa
+    (seqCapture) $ less final_ref.fa
 
-\>sp1_geneID1_gene1
-ATGCATGC......
+    \>sp1_geneID1_gene1
+    ATGCATGC......
 
-\>sp2_geneID2_gene2
-GCATAGGC......
+    \>sp2_geneID2_gene2
+    GCATAGGC......
 
-......
+    ......
 
 When phylogenetic distance across clades/groups/samples is very deep and the references sp1, sp2 and sp3 representing three distinctly distant clades, then you way wish to use different reference for different groups of samples. For example, sp1 is derived from clade1 and can be used as a refernece for the rest samples in clade1. You can run this step for each groups respectively and then combine output files afterwards.
 
@@ -77,13 +77,14 @@ When phylogenetic distance across clades/groups/samples is very deep and the ref
 
 In the below demo I only show examples of using one of the species-specific reference, and in most cases, it is sufficient for searching targets from assembled contigs.
 
-[OPTIONAL] If you are willing to define coding regions from each assembled contig, a cds or a cdna or mrna fasta sequence file is needed:
-Cds file contains coding sequences of each gene and can be downloaded along with the reference genome. However some modifications must be made before using it as input. First, you should only pick one longest cds per gene. Second the header of each sequence needs to be modified as "geneID1_gs1_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_geneID1_gene1"). "gs1" means the gene begin at position 1. "geEndPos" means this cds ends by position at EndPos. Basically EndPos = length of the cds. For example:
+2. [OPTIONAL] If you are willing to define coding regions from each assembled contig, a cds or a cdna or mrna fasta sequence file is needed:
+Annotated cDNA file contains one transcript per gene. However some modifications must be made before using it as input. First, you should only pick one longest transcript per gene. Second the header of each sequence needs to be modified as "geneID1 gsStart_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**_gene1"). "gs1" means the gene begin at position 1. "geEndPos" means this cds ends by position at EndPos. Basically EndPos = length of the cds. For example:
 
-(seqCapture) $ less sp1_cds.fa
+    (seqCapture) $ less sp1_cds.fa
 
-\>geneID5_gs1_ge21
-ATGGTGTGACCAGTCAGTAGC     
+    \>geneID5 gs1_ge21
+    ATGGTGTGACCAGTCAGTAGC  
+   
 This cds has a gene name of geneID5 (so it can matche "sp1_geneID5_gene1" in targeted loci file) and the coding sequence begins at position 1 and ends by position 21 (this example cds has 21 nt). This cds file is only needed when you want to separate coding regions and flanking regions for building contigs and alignment at next steps
 
 Sequences in mRNA or cDNA fasta file may contains UTRs. The modifications that have to be made are similar to described above. The difference is that the "gs" and "ge" may no longer be "1" and "length of the sequence" for each transcript, respectively, becasue of the presence of 5' and 3' UTRs. Therefore you will have to define gs and ge for each mRNA or cDNA sequence and add them to their headers as "geneID1_gsStartPos_geEndPos".
