@@ -100,7 +100,6 @@ These raw assemblies are create by previous step `assemble`.
 
 **OPTION 1: we treat these markers as "random" markers and identification of coding and non-coding is not necessary:**
 
-
 **Usage examples:**
 
 In this case these markers can just be treated as any random genomic markers. In the below example: Using sp1_ref.fa as a targeted loci reference file (`-t sp1_ref.fa`); assuming random markers ( `-e 4` ); In each individual raw assembly, eliminating any contigs shorter then 150bp (`-L 150`); only considering a match if a contig and a targeted locus shared at 80% sequencing similarity (`-p 75`); retaining 500bp+/- flanking regions around each targeted locus (`-f 500`); using 20 threads in blast search and cd-hit-est clustering (`-T 20`). 
@@ -155,7 +154,7 @@ The two files below can be ignored by phylogenetic projects:
 
 **Usage examples:**
 
-In this case these markers can just be treated as any random genomic markers. In the below example: Using sp3_ref.fa as a targeted loci reference file (`-t sp3_ref.fa`); assuming cds markers ( `-e 2` ); using cds file (`-s sp1_cds.fa`).. Explanation for other options see OPTION 1.
+In this case we assume that these markers are derived from genes and identification of exon/intron is desired. In the below example: Using sp3_ref.fa as a targeted loci reference file (`-t sp3_ref.fa`); assuming cds markers ( `-e 2` ); using cds file (`-s sp1_cds.fa`).. Explanation for other options see OPTION 1.
 
     (seqCapture) $ seqCapture intarget -t sp3_ref.fa -t /path/to/raw_assemblies_dir  -e 2 -s sp1_cds.fa ... [other options] ...
 
