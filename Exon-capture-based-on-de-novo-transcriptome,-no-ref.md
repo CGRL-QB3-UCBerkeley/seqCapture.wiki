@@ -61,15 +61,15 @@ From these combined targeted loci, a species-specific targeted loci fasta file c
 1. Targeted loci in multi-fasta format:
 There are various ways of making a targeted loci reference file. Overall, I suggest use one of the species-specific targeted loci refernece (sp1_ref.fa, sp2_ref.fa **OR** sp3_ref.fa) for all samples to simplify this process. Alternatively you can combine markers (e.g. pick the orthologous copy of each target containing least amount of missing data) from these species-specific reference to make a mixed reference like below:
 
-    (seqCapture) $ less final_ref.fa
+     (seqCapture) $ less final_ref.fa
 
-    \>sp1_geneID1_gene1
-    ATGCATGC......
+     \>sp1_geneID1_gene1
+     ATGCATGC......
 
-    \>sp2_geneID2_gene2
-    GCATAGGC......
+     \>sp2_geneID2_gene2
+     GCATAGGC......
 
-    ......
+     ......
 
 When phylogenetic distance across clades/groups/samples is very deep and the references sp1, sp2 and sp3 representing three distinctly distant clades, then you way wish to use different reference for different groups of samples. For example, sp1 is derived from clade1 and can be used as a refernece for the rest samples in clade1. You can run this step for each groups respectively and then combine output files afterwards.
 
