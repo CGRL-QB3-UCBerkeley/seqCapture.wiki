@@ -77,23 +77,24 @@ When phylogenetic distance across clades/groups/samples is very deep and the ref
 
 In the below demo I only show examples of using one of the species-specific reference, and in most cases, it is sufficient for searching targets from assembled contigs.
 
-2. [OPTIONAL] If you are willing to define coding regions from each assembled contig, a cds or a cdna or mrna fasta sequence file is needed:
-Annotated cDNA file contains one transcript per gene. However some modifications must be made before using it as input. First, you should only pick one longest transcript per gene. Second the header of each sequence needs to be modified as "geneID1 gsStart_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**_gene1"). "gs1" means the gene begin at position 1. "geEndPos" means this cds ends by position at EndPos. Basically EndPos = length of the cds. For example:
+2. [OPTIONAL] If you are willing to define coding regions from each assembled contig, a cds or a cdna or mrna fasta sequence file is needed (below using annotated cDNA file as an example):
+Annotated cDNA file contains one transcript per gene. However some modifications must be made before using it as input. First, you should only pick one longest transcript per gene. Second the header of each sequence needs to be modified as "geneID1 gsStartPos_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**_gene1"). "gsStartPos" means the gene begin at position StartPos. "geEndPos" means this cds ends by position at EndPos. For example:
 
     (seqCapture) $ less sp1_cds.fa
 
-    \>geneID5 gs1_ge21
+    \>geneID5 gs51_ge1235
     ATGGTGTGACCAGTCAGTAGC  
    
-This cds has a gene name of geneID5 (so it can matche "sp1_geneID5_gene1" in targeted loci file) and the coding sequence begins at position 1 and ends by position 21 (this example cds has 21 nt). This cds file is only needed when you want to separate coding regions and flanking regions for building contigs and alignment at next steps
+This cdna has a gene name of geneID5 (so it can match "sp1_geneID5_gene1" in targeted loci file) and the coding sequence begins at position 51 and ends by position 1235 (this example cds has 1235-51+1 nt). Note: Because cDNA may contain 5' and 3' UTRs, therefore 1-51 could belong to 5' UTR and >1235 could belong to 3' UTR. It all depends on the quality of the annotation.  
 
-Sequences in mRNA or cDNA fasta file may contains UTRs. The modifications that have to be made are similar to described above. The difference is that the "gs" and "ge" may no longer be "1" and "length of the sequence" for each transcript, respectively, becasue of the presence of 5' and 3' UTRs. Therefore you will have to define gs and ge for each mRNA or cDNA sequence and add them to their headers as "geneID1_gsStartPos_geEndPos".
-
-A folder ("raw_assemblies_dir") with raw assemblies for each sample:
+3. A folder ("raw_assemblies_dir") with raw assemblies for each sample:
 These raw assemblies are create by previous step assemble.
 
-(seqCapture) $ ls raw_assemblies_dir/
-Sample1.fasta Sample2.fasta ....... SampleN.fasta
+    (seqCapture) $ ls raw_assemblies_dir/
+    Sample1.fasta Sample2.fasta ....... SampleN.fasta
+
+
+
 OPTION 1: we treat these markers as "random" markers and identification of coding and non-coding is not necessary:
 
 Usage examples:
