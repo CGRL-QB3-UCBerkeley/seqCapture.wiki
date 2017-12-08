@@ -77,10 +77,10 @@ When phylogenetic distance across clades/groups/samples is very deep and the ref
 
 In the below demo I only show examples of using one of the species-specific reference, and in most cases, it is sufficient for searching targets from assembled contigs.
 
-2. [OPTIONAL] If you are willing to define coding regions from each assembled contig, a cds or a cdna or mrna fasta sequence file is needed (below using annotated cDNA file as an example):
+2. [OPTIONAL] If you are willing to define coding regions from each assembled contig, an annotated cds or a cdna or mrna fasta sequence file is needed (below using annotated cDNA file as an example):
 Annotated cDNA file contains one transcript per gene. However some modifications must be made before using it as input. First, you should only pick one longest transcript per gene. Second the header of each sequence needs to be modified as "geneID1 gsStartPos_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_**geneID1**_gene1"). "gsStartPos" means the gene begin at position StartPos. "geEndPos" means this cds ends by position at EndPos. For example:
 
-    (seqCapture) $ less sp1_cds.fa
+    (seqCapture) $ less sp1_cdna.fa
 
     \>geneID5 gs51_ge1235
     ATGGTGTGACCAGTCAGTAGC  
@@ -95,9 +95,9 @@ These raw assemblies are create by previous step assemble.
 
 
 
-OPTION 1: we treat these markers as "random" markers and identification of coding and non-coding is not necessary:
+**OPTION 1: we treat these markers as "random" markers and identification of coding and non-coding is not necessary:**
 
-Usage examples:
+**Usage examples:**
 
 In this case these markers can just be treated as any random genomic markers. In the below example: Using sp1_ref.fa as a targeted loci reference file (-t sp1_ref.fa); assuming random markers ( -e 4 ); In each individual raw assembly, eliminating any contigs shorter then 150bp (-L 150); only considering a match if a contig and a targeted locus shared at 80% sequencing similarity (-p 75); retaining 500bp+/- flanking regions around each targeted locus (-f 500); using 20 threads in blast search and cd-hit-est clustering (-T 20).
 
@@ -108,23 +108,25 @@ A diretory named "In_target" is created in "raw_assemblies_dir". And under "In_t
 
 In diretory "fasta/", in-target assemblies in fasta format are available for each sample:
 
-(seqCapture) $ ls fasta/
-Sample1_targetedRegionAndFlanking.fasta
-Sample2_targetedRegionAndFlanking.fasta
-......
-SampleN_targetedRegionAndFlanking.fasta
-The contigs in XXX_targetedRegionAndFlanking.fasta are simply named as "Contig1", "Contig2"... "ContigN". If you want to link these names back to those in the original target ("sp1_ref.fa"), you can go to this file "sp1_ref.fa_rename_compared.txt" which can be found in the same diretory where "sp1_ref.fa" is located. But, how the original targeted loci are named does not seem to be very important.
+    (seqCapture) $ ls fasta/
+    Sample1_targetedRegionAndFlanking.fasta
+    Sample2_targetedRegionAndFlanking.fasta
+    ......
+    SampleN_targetedRegionAndFlanking.fasta
+
+The contigs in XXX_targetedRegionAndFlanking.fasta are simply named as "Contig1", "Contig2" ... "ContigN". If you want to link these names back to those in the original target ("sp1_ref.fa"), you can refer to this file "sp1_ref.fa_rename_compared.txt" which can be found in the same diretory where "sp1_ref.fa" is located. But, how the original targeted loci are named does not seem to be very important.
 
 In diretory "bed/", a few different bed files are provided for each sample
 
-(seqCapture) $ ls bed/
-Sample1_allcontig.bed
-Sample1_flanking_ONLY.bed
-Sample1_sites_to_remove.txt
-Sample1_targeted_region_and_flanking.bed
-Sample1_targeted_region.bed
-Sample1_targetedRegionforExonCapEval.bed
-[...files for other samples...]
+    (seqCapture) $ ls bed/
+    Sample1_allcontig.bed
+    Sample1_flanking_ONLY.bed
+    Sample1_sites_to_remove.txt
+    Sample1_targeted_region_and_flanking.bed
+    Sample1_targeted_region.bed
+    Sample1_targetedRegionforExonCapEval.bed
+    [...files for other samples...]
+
 "Sample1_targeted_region_and_flanking.bed" defines targeted and flanking regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
 
 "Sample1_flanking_ONLY.bed" defines flanking regions only (+-500bp around each target in the above usage example) in each assembled in-target contig;
@@ -139,37 +141,42 @@ The two files below can be ignored by phylogenetic projects:
 
 "Sample1_allcontig.bed" defines start (basically 0) and end (basically the total length) of each contig.
 
-OPTION 2: we treat these markers as coding and identification of coding and non-coding is desired:
 
-Usage examples:
 
-In this case these markers can just be treated as any random genomic markers. In the below example: Using sp3_ref.fa as a targeted loci reference file (-t sp3_ref.fa); assuming cds markers ( -e 2 ); using cds file (-s sp1_cds.fa).. Explanation for other options see OPTION 1.
+**OPTION 2: we treat these markers as coding and identification of coding and non-coding is desired:**
 
-(seqCapture) $ seqCapture intarget -t sp3_ref.fa -t /path/to/raw_assemblies_dir  -e 2 -s sp1_cds.fa ... [other options] ...
-Output:
+**Usage examples:**
+
+In this case these markers can just be treated as gene markers. In the below example: Using sp3_ref.fa as a targeted loci reference file (-t sp3_ref.fa); assuming cdna markers ( -e 3 ); using cdna file (-s sp1_cdna.fa) to define cds .. Explanation for other options see OPTION 1.
+
+(seqCapture) $ seqCapture intarget -t sp3_ref.fa -t /path/to/raw_assemblies_dir  -e 3 -s sp1_cdna.fa ... [other options] ...
+
+**Output:**
 
 A diretory named "In_target" is created in "raw_assemblies_dir". And under "In_target" two subdirectories are created: "bed/" and "fasta/"
 
 In diretory "fasta/", in-target assemblies in fasta format are available for each sample:
 
-(seqCapture) $ ls fasta/
-Sample1_targetedRegionAndFlanking.fasta
-Sample2_targetedRegionAndFlanking.fasta
-......
-SampleN_targetedRegionAndFlanking.fasta
+    (seqCapture) $ ls fasta/
+    Sample1_targetedRegionAndFlanking.fasta
+    Sample2_targetedRegionAndFlanking.fasta
+    ......
+    SampleN_targetedRegionAndFlanking.fasta
+
 The contigs in XXX_targetedRegionAndFlanking.fasta are simply named as "Contig1", "Contig2"... "ContigN". If you want to link these names back to those in the original target ("sp3_ref.fa"), you can go to this file "sp3_ref.fa_rename_compared.txt" which can be found in the same diretory where "sp3_ref.fa" is located. How the original targeted loci are named does not seem to be very important.
 
 In diretory "bed/", a few different bed files are provided for each sample
 
-(seqCapture) $ ls bed/
-Sample1_allcontig.bed
-Sample1_coding_and_flanking.bed
-Sample1_coding.bed
-Sample1_flanking_ONLY.bed
-Sample1_sites_to_remove.txt
-Sample1_targetedRegionforExonCapEval.bed
+    (seqCapture) $ ls bed/
+    Sample1_allcontig.bed
+    Sample1_coding_and_flanking.bed
+    Sample1_coding.bed
+    Sample1_flanking_ONLY.bed
+    Sample1_sites_to_remove.txt
+    Sample1_targetedRegionforExonCapEval.bed
+ 
+    [...files for other samples...]
 
-[...files for other samples...]
 "Sample1_coding_and_flanking.bed" defines coding and flanking regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
 
 "Sample1_flanking_ONLY.bed" defines flanking regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
