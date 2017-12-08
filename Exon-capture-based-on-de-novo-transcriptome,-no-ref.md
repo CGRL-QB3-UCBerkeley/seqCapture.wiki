@@ -95,7 +95,7 @@ These raw assemblies are create by previous step assemble.
 
 
 
-**OPTION 1: we treat these markers as "random" markers and identification of coding and non-coding is not necessary:**
+**OPTION 1: we treat these markers as "random" markers and identification of coding and non-coding regions and sequences is not necessary:**
 
 **Usage examples:**
 
@@ -127,27 +127,26 @@ In diretory "bed/", a few different bed files are provided for each sample
     Sample1_targetedRegionforExonCapEval.bed
     [...files for other samples...]
 
-"Sample1_targeted_region_and_flanking.bed" defines targeted and flanking regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
+* "Sample1_targeted_region_and_flanking.bed" defines targeted and flanking regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
 
-"Sample1_flanking_ONLY.bed" defines flanking regions only (+-500bp around each target in the above usage example) in each assembled in-target contig;
+* "Sample1_flanking_ONLY.bed" defines flanking regions only (+-500bp around each target in the above usage example) in each assembled in-target contig;
 
-"Sample1_targeted_region.bed" defines targeted regions only (+-500bp around each target in the above usage example) in each assembled in-target contig;
+* "Sample1_targeted_region.bed" defines targeted regions only (+-500bp around each target in the above usage example) in each assembled in-target contig;
 
-"Sample1_targetedRegionforExonCapEval.bed" also defines targeted and flanking regions like "Sample1_targeted_region_and_flanking.bed" does. However, it is not filtered. This file should only be used for evaluating enrichment efficiency (later in evaluation step);
+* "Sample1_targetedRegionforExonCapEval.bed" also defines targeted and flanking regions like "Sample1_targeted_region_and_flanking.bed" does. However, it is not filtered. This file should only be used for evaluating enrichment efficiency (later in evaluation step);
 
 The two files below can be ignored by phylogenetic projects:
 
-"Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies.
+* "Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies.
 
-"Sample1_allcontig.bed" defines start (basically 0) and end (basically the total length) of each contig.
-
+* "Sample1_allcontig.bed" defines start (basically 0) and end (basically the total length) of each contig.
 
 
 **OPTION 2: we treat these markers as coding and identification of coding and non-coding is desired:**
 
 **Usage examples:**
 
-In this case these markers can just be treated as gene markers. In the below example: Using sp3_ref.fa as a targeted loci reference file (-t sp3_ref.fa); assuming cdna markers ( -e 3 ); using cdna file (-s sp1_cdna.fa) to define cds .. Explanation for other options see OPTION 1.
+In this case we assume that these markers are derived from genes and identification of exon/intron(flanking) is desired. In the below example: Using sp3_ref.fa as a targeted loci reference file (-t sp3_ref.fa); assuming cdna markers ( -e 3 ); using cdna file (-s sp1_cdna.fa) to define cds .. Explanation for other options see OPTION 1.
 
 (seqCapture) $ seqCapture intarget -t sp3_ref.fa -t /path/to/raw_assemblies_dir  -e 3 -s sp1_cdna.fa ... [other options] ...
 
@@ -177,16 +176,16 @@ In diretory "bed/", a few different bed files are provided for each sample
  
     [...files for other samples...]
 
-"Sample1_coding_and_flanking.bed" defines coding and flanking regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
+* "Sample1_coding_and_flanking.bed" defines coding and flanking regions (+/-500bp around each target in the above usage example) in each assembled in-target contig;
 
-"Sample1_flanking_ONLY.bed" defines flanking regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
+* "Sample1_flanking_ONLY.bed" defines flanking regions (+/-500bp around each target in the above usage example) in each assembled in-target contig;
 
-"Sample1_coding.bed" defines coding regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
+* "Sample1_coding.bed" defines coding regions (+-500bp around each target in the above usage example) in each assembled in-target contig;
 
-"Sample1_targetedRegionforExonCapEval.bed" also defines coding and flanking regions like "Sample1_coding_and_flanking.bed" does. However, it is not filtered. This file should only be used for evaluating enrichment efficiency (later in evaluation step);
+* "Sample1_targetedRegionforExonCapEval.bed" also defines coding and flanking regions like "Sample1_coding_and_flanking.bed" does. However, it is not filtered. This file should only be used for evaluating enrichment efficiency (later in evaluation step);
 
 The two files below can be ignored by phylogenetic projects:
 
-"Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies.
+* "Sample1_sites_to_remove.txt" contains regions that are not unique in each intarget assemblies.
 
-"Sample1_allcontig.bed" defines start (basically 0) and end (basically the total length) of each contig.
+* "Sample1_allcontig.bed" defines start (basically 0) and end (basically the total length) of each contig.
