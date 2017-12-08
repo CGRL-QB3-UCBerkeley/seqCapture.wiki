@@ -97,7 +97,6 @@ These raw assemblies are create by previous step assemble.
     Sample1.fasta Sample2.fasta ....... SampleN.fasta
 
 
-
 **OPTION 1: we treat these markers as "random" markers and identification of coding and non-coding regions and sequences is not necessary:**
 
 **Usage examples:**
