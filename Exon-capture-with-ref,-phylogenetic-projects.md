@@ -30,7 +30,7 @@ For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in c
 
     ............
 
-Note that the header of each marker must follow the naming scheme specified above as "CHAR1_CHAR2_CHAR3", where CHAR1 can be species name or contig name, CHAR2 must be a gene ID such as Ensembl Gene ID (e.g. ENSG00000010404), and CHAR3 can be gene names or others. In the above example, sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1 are orthologous to each other; sp1_geneID2_gene2, sp2_geneID2_gene2 and sp3_geneID2_gene2 are orthologous to each other, and so forth. **If markers are orthologous to each other, the middle gene ID (CHAR2) must be the same.** CHAR1 and CHAR3 can be any labels. Furthermore, orthologous exonic markers from different species (e.g. sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1) should have the exactly same length. If, their length differs by codon indels then Ns should be filled in. 
+Note that the header of each marker must follow the naming scheme specified above as "CHAR1_CHAR2_CHAR3", where CHAR1 can be species name or contig name, CHAR2 must be a gene ID such as Ensembl Gene ID (e.g. ENSG00000010404), and CHAR3 can be gene names or others. In the above example, sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1 are orthologous to each other; sp1_geneID2_gene2, sp2_geneID2_gene2 and sp3_geneID2_gene2 are orthologous to each other, and so forth. **If markers are orthologous to each other, the middle gene ID (CHAR2) must be the same.** CHAR1 and CHAR3 can be any labels. Furthermore, orthologous exonic markers from different species (e.g. sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1) should have exactly the same length. If, their lengths differ by codon indels then Ns should be filled in. 
 
 From these combined targeted loci, a species-specific targeted loci fasta file can be created:
 
@@ -59,7 +59,7 @@ From these combined targeted loci, a species-specific targeted loci fasta file c
 
 1. Targeted loci in multi-fasta format:
 
-There are various ways of making a targeted loci reference file. **Overall, I suggest use one of the species-specific targeted loci refernece (sp1_ref.fa, sp2_ref.fa OR sp3_ref.fa) for all samples to simplify this process.** Alternatively you can combine markers (e.g. pick the orthologous copy of each exon containing least amount of missing data) from these species-specific reference to make a mixed reference like below:
+There are various ways of making a targeted loci reference file. **Overall, I suggest use one of the species-specific targeted loci refernece (sp1_ref.fa, sp2_ref.fa OR sp3_ref.fa) for all samples to simplify this process.** Alternatively you can combine markers (e.g. pick the orthologous copy of each marker containing least amount of missing data) from these species-specific reference to make a mixed reference like below:
 
     (seqCapture) $ less final_ref.fa
 
@@ -73,7 +73,7 @@ There are various ways of making a targeted loci reference file. **Overall, I su
 
 When phylogenetic breath is very broad and the references sp1, sp2 and sp3 representing three distinctly distant clades, then you way wish to use different reference for different groups of samples. For example, sp1 is derived from clade1 and can be used as a refernece for the rest samples in clade1. You can run this step for each groups respectively and then combine output files afterwards. 
 
-**Note: no matter which reference to use, there must be only one copy of each exon in this reference. **
+**Note: no matter which reference to use, there must be only one copy of each orthologous locus in this reference. **
 
 In the below demo I only show examples of using one of the species-specific reference, and in most cases, it is sufficient for searching targets from assembled contigs.
 
@@ -83,7 +83,7 @@ Cds file contains coding sequences of each gene and can be downloaded along with
 
     (seqCapture) $ less sp1_cds.fa
 
-    \>geneID5_gs1_ge21
+    \>geneID5 gs1_ge21
     ATGGTGTGACCAGTCAGTAGC     
 
 This cds has a gene name of geneID5 (so it can matche "sp1_geneID5_gene1" in targeted loci file) and the coding sequence begins at position 1 and ends by position 21 (this example cds has 21 nt). This cds file is only needed when you want to separate coding regions and flanking regions for building contigs and alignment at next steps
