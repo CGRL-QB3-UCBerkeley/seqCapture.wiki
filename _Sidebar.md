@@ -16,15 +16,16 @@
   - [Exon capture designed based on a pre-existing refernece genome (e.g. from refseq, Ensembl etc)](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Exon-capture-with-ref,-phylogenetic-projects)
   - [Exon capture designed based on _de novo_ assembled transcriptomes](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Exon-capture-based-on-de-novo-transcriptome,-no-ref)
 
-Step 4: Reconstructing contigs
+- Step 4: Reconstructing contigs
 
-Step 5: Multi-species alignment (MSA)
+- Step 5: Multi-species alignment (MSA)
 
-Step 6: Generating output files for downstream analyses
+- Step 6: Generating output files for downstream analyses
 
 Optional:
 
-Step 7: population genetic summary statistics(e.g. Fst, Dxy, MK test etc.) 
+- Step 7: population genetic summary statistics(e.g. Fst, Dxy, MK test etc.) 
+
 ***
 ***
 ## Population genetic datasets (without a pre-existing reference)
