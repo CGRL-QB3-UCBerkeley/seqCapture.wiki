@@ -2,11 +2,11 @@
 
 **Probe design:**
 
-Without any reference resources, exon captures can be designed using annotated transcriptome assemblies (Bi et al. 2012). We suggest to use transcriptomes derived from species that are representative to the phylogenetics tree of interest (e.g. representative species from major clades of the tree) for probe design.  For projects aiming at solving shallow phylogenetic breath (e.g. <2% in sequence divergence among major species), few or even one species may be sufficient to serve as a reference for probe design. 
+Without any reference resources, exon captures can be designed using annotated transcriptome assemblies (Bi et al. 2012). We suggest to use transcriptomes derived from species that are representative to the phylogenetics tree of interest (e.g. representative species from major clades of the tree) for probe design.  For projects aiming at solving shallow phylogenetic breath (e.g. <2% in sequence divergence among major species), fewer or even one species may be sufficient to serve as a reference for probe design. 
 
-The sequenced transcriptomes should be firstly assembled and annotated. Note that for phylogenetic projects, obtaining the best quality cDNA libraries, assemblies and annotations are certainly desired, but are not that crucial. You probably don't need 10K markers for any projects. A few thousands to start is sufficient for more phylogenetic questions. You also don't have to pursue full length transcripts and some fragmentation of the RNA/cDNA is not a problem. For the final annotated genes, a few hundred bp to 1kb per gene is enough for probe design. 
+The sequenced transcriptomes should be firstly assembled and annotated. Note that for phylogenetic projects, obtaining the best quality cDNA libraries, assemblies and annotations are certainly desired, but are not very crucial. You probably don't need 10K independent markers for any projects. A few thousands to start may be sufficient for most phylogenetic questions. You also don't have to pursue full length transcripts and some fragmentation of the RNA/cDNA is not a problem. For the final annotated genes, a few hundred bp to 1kb per gene is enough for probe design. 
 
-You may use individual exons or just use part of the transcript as markers for probe design. For most of the species, a closely related reference is lacking. In this case, identification of exon-exon boundaries within each transcript is challenging.  For simplicity, I usually suggest use transcript as markers in which case exon-exon boundaries are unknown. Our pipelines will sort this out at `intarget` step to identify targeted exonic regions and their flanking sequences, respectively. 
+You may use individual exons or just use part of the transcript as markers for probe design. For most species, a closely related reference is lacking. In that case, identification of exon-exon boundaries within each transcript can be bioinformatically challenging.  For simplicity, I suggest to use transcripts directly as markers in which exon-exon boundaries remain unidentified. Our pipelines will sort exon-exon boundaries out at `intarget` step to identify targeted exonic regions and their flanking sequences, respectively. 
 
 For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in combined targeted loci fasta file the sequences should be looking like the example below:
 
@@ -87,23 +87,23 @@ Annotated cDNA file contains one transcript per gene. However some modifications
     \>geneID5 gs51_ge1235
     ATGGTGTGACCAGTCAGTAGC  
    
-This cdna has a gene name of geneID5 (so it can match "sp1_geneID5_gene1" in targeted loci file) and the coding sequence begins at position 51 and ends by position 1235 (this example cds has 1235-51+1 nt). Note: Because cDNA may contain 5' and 3' UTRs, therefore 1-51 could belong to 5' UTR and >1235 could belong to 3' UTR. It all depends on the quality of the annotation.  
+This cdna has a gene name of geneID5 (so it can match "sp1_geneID5_gene1" in targeted loci file) and the coding sequence begins at position 51 and ends by position 1235 (this example cds has 1235-51+1 nt). Note: Because cDNA may contain 5' and 3' UTRs, therefore 1-51 could belong to 5' UTR and regions after 1235bp could belong to 3' UTR. But this is not crucial. It all depends on the quality of the assemblies and the annotation.  
 
 3. A folder ("raw_assemblies_dir") with raw assemblies for each sample:
 
-These raw assemblies are create by previous step assemble.
+These raw assemblies are create by previous step `assemble`.
 
     (seqCapture) $ ls raw_assemblies_dir/
     Sample1.fasta Sample2.fasta ....... SampleN.fasta
 
 
-**OPTION 1: we treat these markers as "random" markers and identification of coding and non-coding regions and sequences is not necessary:**
+**OPTION 1: we treat these markers as "random" markers and identification of coding and non-coding regions and sequences are not necessary:**
 
 **Usage examples:**
 
-In this case these markers can just be treated as any random genomic markers. In the below example: Using sp1_ref.fa as a targeted loci reference file (-t sp1_ref.fa); assuming random markers ( -e 4 ); In each individual raw assembly, eliminating any contigs shorter then 150bp (-L 150); only considering a match if a contig and a targeted locus shared at 80% sequencing similarity (-p 75); retaining 500bp+/- flanking regions around each targeted locus (-f 500); using 20 threads in blast search and cd-hit-est clustering (-T 20).
+In this case these markers can just be treated as any random genomic markers. In the below example: Using sp1_ref.fa as a targeted loci reference file (-t sp1_ref.fa); assuming random markers (-e 4); In each individual raw assembly, eliminating any contigs shorter then 150bp (-L 150); only considering a match if a contig and a targeted locus shared at 75% sequencing similarity (-p 75); retaining 500bp+/- flanking regions around each targeted locus (-f 500); using 20 threads in blast search and cd-hit-est clustering (-T 20).
 
-    (seqCapture) $ seqCapture intarget -t sp1_ref.fa -t /path/to/raw_assemblies_dir -L 150 -p 75 -d 20  -e 4 -f 500 
+    (seqCapture) $ seqCapture intarget -t sp1_ref.fa -t /path/to/raw_assemblies_dir -L 150 -p 75 -T 20 -e 4 -f 500 
 Output:
 
 A diretory named "In_target" is created in "raw_assemblies_dir". And under "In_target" two subdirectories are created: "bed/" and "fasta/"
@@ -116,7 +116,7 @@ In diretory "fasta/", in-target assemblies in fasta format are available for eac
     ......
     SampleN_targetedRegionAndFlanking.fasta
 
-The contigs in XXX_targetedRegionAndFlanking.fasta are simply named as "Contig1", "Contig2" ... "ContigN". If you want to link these names back to those in the original target ("sp1_ref.fa"), you can refer to this file "sp1_ref.fa_rename_compared.txt" which can be found in the same diretory where "sp1_ref.fa" is located. But, how the original targeted loci are named does not seem to be very important.
+The contigs in XXX_targetedRegionAndFlanking.fasta are simply named as "Contig1", "Contig2" ... "ContigN". If you want to link these names back to those in the original target ("sp1_ref.fa"), you can refer to this file "sp1_ref.fa_rename_compared.txt" which can be found in the same diretory where "sp1_ref.fa" is located. But, how the original targeted loci are named is not important.
 
 In diretory "bed/", a few different bed files are provided for each sample
 
@@ -148,7 +148,7 @@ The two files below can be ignored by phylogenetic projects:
 
 **Usage examples:**
 
-In this case we assume that these markers are derived from genes and identification of exon/intron(flanking) is desired. In the below example: Using sp3_ref.fa as a targeted loci reference file (-t sp3_ref.fa); assuming cdna markers ( -e 3 ); using cdna file (-s sp1_cdna.fa) to define cds .. Explanation for other options see OPTION 1.
+In this case we assume that these markers are derived from genes and identification of exon/intron(flanking) is desired. In the below example: Using sp3_ref.fa as a targeted loci reference file (-t sp3_ref.fa); assuming cdna markers (-e 3); using cdna file (-s sp1_cdna.fa) to define cds.  Explanation for other options see OPTION 1.
 
     (seqCapture) $ seqCapture intarget -t sp3_ref.fa -t /path/to/raw_assemblies_dir  -e 3 -s sp1_cdna.fa ... [other options] ...
 
