@@ -1,16 +1,14 @@
-ntroduction:
+Introduction:
 
 Probe design:
 
-Without any reference resources, exon captures can be designed using annotated transcriptome assemblies (Bi et al. 2012). We suggest to use transcriptomes derived from species that are representative to the phylogenetics tree of interest (e.g. representative species from major clades of the tree) for probe design. For projects aiming at solving shallow phylogenetic breath (e.g. <2% in sequence divergence among major species), fewer or even one species may be sufficient to serve as a reference for probe design.
+Without any reference resources, exon captures can be designed using one annotated transcriptome assembly (Bi et al. 2012). The sequenced transcriptomes should be firstly assembled and annotated before used for probe design. Note that for population genetic projects, obtaining high quality cDNA libraries, assemblies and annotations are important especially for addressing questions related to detecting signals of natural selection. Typically I would recommend to target as many annotated genes as possible. 
 
-The sequenced transcriptomes should be firstly assembled and annotated. Note that for phylogenetic projects, obtaining the best quality cDNA libraries, assemblies and annotations are certainly desired, but are not very crucial. You probably don't need 10K independent markers for any projects. A few thousands to start may be sufficient for most phylogenetic questions. You also don't have to pursue full length transcripts and some fragmentation of the RNA/cDNA is not a problem. For the final annotated genes, a few hundred bp to 1kb per gene is enough for probe design.
+You may use individual exons or just use part of the transcript as markers for probe design. For most species, a closely related reference is lacking. In that case, identification of exon-exon boundaries within each transcript can be bioinformatically challenging. For simplicity, I suggest to use transcripts directly as markers in which exon-exon boundaries remain unidentified. Our pipelines will sort exon-exon boundaries out at `intarget` step to identify targeted exonic regions and their flanking sequences, respectively.  
 
-You may use individual exons or just use part of the transcript as markers for probe design. For most species, a closely related reference is lacking. In that case, identification of exon-exon boundaries within each transcript can be bioinformatically challenging. For simplicity, I suggest to use transcripts directly as markers in which exon-exon boundaries remain unidentified. Our pipelines will sort exon-exon boundaries out at intarget step to identify targeted exonic regions and their flanking sequences, respectively.
+In general the format of the targeted loci fasta file should be looking like the example below:
 
-For example if 3 species (sp1, sp2 and sp3) are used for probe design, then in combined targeted loci fasta file the sequences should be looking like the example below:
-
-(seqCapture) $ less combined_ref.fa
+(seqCapture) $ less sp1_ref.fa
 
 \>sp1_geneID1_gene1
 ATGCATGC......
