@@ -8,27 +8,16 @@ You may use individual exons or just use part of the transcript as markers for p
 
 In general the format of the targeted loci fasta file should be looking like the example below:
 
-(seqCapture) $ less sp1_ref.fa
+    (seqCapture) $ less sp1_ref.fa
 
-\>sp1_geneID1_gene1
-ATGCATGC......
+    \>sp1_geneID1_gene1
+    ATGCATGC......
 
-\>sp2_geneID1_gene1
-ATGCATCC......
+    \>sp1_geneID2_gene2
+    GCANNNGC......
+    ............
 
-\>sp3_geneID1_gene1
-ATGCATTC......
 
-\>sp1_geneID2_gene2
-GCANNNGC......
-
-\>sp2_geneID2_gene2
-GCATAGGC......
-
-\>sp3_geneID2_gene2
-GCATTCGC......
-
-............
 Note that the header of each marker must follow the naming scheme specified above as "CHAR1_CHAR2_CHAR3", where CHAR1 can be species name or contig name, CHAR2 must be a gene ID such as Ensembl Gene ID (e.g. ENSG00000010404), and CHAR3 can be gene name or others. In the above example, sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1 are orthologous to each other; sp1_geneID2_gene2, sp2_geneID2_gene2 and sp3_geneID2_gene2 are orthologous to each other, and so forth. If markers are orthologous to each other, the middle gene ID (CHAR2) must be the same. CHAR1 and CHAR3 can be any labels. Furthermore, orthologous markers from different species (e.g. sp1_geneID1_gene1, sp2_geneID1_gene1 and sp3_geneID1_gene1) should have the exactly same length. If, their length differs by codon indels then Ns should be filled in.
 
 From these combined targeted loci, a species-specific targeted loci fasta file can be created:
