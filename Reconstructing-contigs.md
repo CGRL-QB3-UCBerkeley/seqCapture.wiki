@@ -4,6 +4,7 @@ This module aligns cleaned reads of each individual derived from `cleanpe` to it
 
 
 **Command and options: **
+
 ```
 (seqCapture) $ seqCapture assemble
 Usage: seqCap buildcontigs [options]
