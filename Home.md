@@ -46,7 +46,7 @@ Note that in the next update, GATK will not be used any more as realignment arou
     
          (seqCapture) $ seqCapture
 
-## **Contact:**          
+## **Contact:**  kebi1214@gmail.com        
         
 
 
