@@ -1,6 +1,6 @@
-Introduction:
+**Introduction:**
 
-Probe design:
+**Probe design:**
 
 Without any reference resources, exon captures can be designed using one annotated transcriptome assembly (Bi et al. 2012). The sequenced transcriptomes should be firstly assembled and annotated before used for probe design. Note that for population genetic projects, obtaining high quality cDNA libraries, assemblies and annotations are important especially for addressing questions related to detecting signals of natural selection. Typically I would recommend to target as many annotated genes as possible. 
 
@@ -19,35 +19,30 @@ In general the format of the targeted loci fasta file should be looking like the
 
 Note that the header of each marker should follow the naming scheme specified above as "CHAR1_CHAR2_CHAR3", where CHAR1 can be species name or contig name, CHAR2 must be a gene ID such as Ensembl Gene ID (e.g. ENSG00000010404), and CHAR3 can be gene name or others. 
 
-
-Prepare input for the run:
+**Prepare input for the run:**
 
 Targeted loci in multi-fasta format:
-There are various ways of making a targeted loci reference file. Overall, I suggest use one of the species-specific targeted loci refernece (sp1_ref.fa, sp2_ref.fa OR sp3_ref.fa) for all samples to simplify this process. Alternatively you can combine markers (e.g. pick the orthologous copy of each target containing least amount of missing data) from these species-specific reference to make a mixed reference like below:
 
-(seqCapture) $ less final_ref.fa
+    (seqCapture) $ less sp1_ref.fa
 
-\>sp1_geneID1_gene1
-ATGCATGC......
+    \>sp1_geneID1_gene1
+    ATGCATGC......
 
-\>sp2_geneID2_gene2
-GCATAGGC......
+    \>sp1_geneID2_gene2
+    GCATTCGC......
+    ............
+    ......
 
-......
-When phylogenetic distance across clades/groups/samples is very deep and the references sp1, sp2 and sp3 representing three distinctly distant clades, then you way wish to use different reference for different groups of samples. For example, sp1 is derived from clade1 and can be used as a refernece for the rest samples in clade1. You can run this step for each groups respectively and then combine output files afterwards.
-
-**Note: no matter which reference to use, there must be only one copy of each exon in this reference. **
-
-In the below demo I only show examples of using one of the species-specific reference, and in most cases, it is sufficient for searching targets from assembled contigs.
+**Note: there must be only one copy of each exon/transcript in this reference. **
 
 [OPTIONAL] If you are willing to define coding regions from each assembled contig, an annotated cds or a cdna or mrna fasta sequence file is needed (below using annotated cDNA file as an example):
 Annotated cDNA file contains one transcript per gene. However some modifications must be made before using it as input. First, you should only pick one longest transcript per gene. Second the header of each sequence needs to be modified as "geneID1 gsStartPos_geEndPos". "geneID" must match one of those in the targeted loci file (e.g. "sp1_geneID1_gene1"). "gsStartPos" means the gene begin at position StartPos. "geEndPos" means this cds ends by position at EndPos. For example:
 
-(seqCapture) $ less sp1_cdna.fa
+    (seqCapture) $ less sp1_cdna.fa
+    \>geneID5 gs51_ge1235
+    ATGGTGTGACCAGTCAGTAGC  
 
-\>geneID5 gs51_ge1235
-ATGGTGTGACCAGTCAGTAGC  
-This cdna has a gene name of geneID5 (so it can match "sp1_geneID5_gene1" in targeted loci file) and the coding sequence begins at position 51 and ends by position 1235 (this example cds has 1235-51+1 nt). Note: Because cDNA may contain 5' and 3' UTRs, therefore 1-51 could belong to 5' UTR and regions after 1235bp could belong to 3' UTR. But this is not crucial. It all depends on the quality of the assemblies and the annotation.
+This cdna has a gene name of geneID5 (so it can match "sp1_geneID5_gene1" in targeted loci file) and the coding sequence begins at position 51 and ends by position 1235 (this example cds has 1235-51+1 nt). Note: Because cDNA may contain 5' and 3' UTRs, therefore 1-51 could belong to 5' UTR and regions after 1235nt could belong to 3' UTR. But this is not crucial. It all depends on the quality of the assemblies and the annotation.
 
 A folder ("raw_assemblies_dir") with raw assemblies for each sample:
 These raw assemblies are create by previous step assemble.
