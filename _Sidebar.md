@@ -35,7 +35,7 @@ Optional:
 
 - [Step 3: Finding in-target assemblies](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Building-intarget-assemblies-for-popgen-projects)
   - [Exon capture designed based on a pre-existing refernece genome (e.g. from refseq, Ensembl etc)](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Exon-capture-with-ref,-popgen-projects)
-  - [Exon capture designed based on _de novo_ assembled transcriptomes]
+  - [Exon capture designed based on _de novo_ assembled transcriptomes](https://github.com/CGRL-QB3-UCBerkeley/seqCapture/wiki/Exon-capture-designed-based-on-de-novo-assembled-transcriptomes,-popgen-project)
 
 Step 4: Aligning reads
 
