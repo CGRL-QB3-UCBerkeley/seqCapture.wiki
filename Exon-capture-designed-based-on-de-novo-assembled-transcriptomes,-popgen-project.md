@@ -57,7 +57,7 @@ These raw assemblies are create by previous step `assemble`:
 
 In this case these markers can just be treated as any random genomic markers. In the below example: Using sp1_ref.fa as a targeted loci reference file (-t sp1_ref.fa); assuming random markers (-e 4); In each individual raw assembly, eliminating any contigs shorter then 150bp (-L 150); only considering a match if a contig and a targeted locus shared at 75% sequencing similarity (-p 85); retaining 500bp+/- flanking regions around each targeted locus (-f 500); using 20 threads in blast search and cd-hit-est clustering (-T 20); assuming population genetic project: contigs derived from targets from each individual will be identified first and then combined to make a final reference for all samples (-b 1)
 
-(seqCapture) $ seqCapture intarget -t sp1_ref.fa -t /path/to/raw_assemblies_dir -L 150 -p 85 -T 20 -e 4 -f 500 -b 1
+    (seqCapture) $ seqCapture intarget -t sp1_ref.fa -t /path/to/raw_assemblies_dir -L 150 -p 85 -T 20 -e 4 -f 500 -b 1
 
 **Output:**
 
@@ -91,7 +91,7 @@ The contigs in combined_targetedRegionAndFlanking.fasta are simply named as "Con
 
 In this case we assume that these markers are derived from genes and identification of exon/intron(flanking) is desired. In the below example: Using sp1_ref.fa as a targeted loci reference file (-t sp1_ref.fa); assuming cdna markers (-e 3); using cdna file (-s sp1_cdna.fa) to define cds. Explanation for other options see OPTION 1.
 
-(seqCapture) $ seqCapture intarget -t sp1_ref.fa -t /path/to/raw_assemblies_dir  -e 3 -s sp1_cdna.fa ... [other options] ...
+    (seqCapture) $ seqCapture intarget -t sp1_ref.fa -t /path/to/raw_assemblies_dir  -e 3 -s sp1_cdna.fa ... [other options] ...
 
 **Output:**
 
